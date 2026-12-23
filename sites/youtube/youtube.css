@@ -64,15 +64,67 @@ html[data-defeed-home-feed] :is(
   display: none !important;
 }
 
-/* homeExtras: when the home feed is shown, everything in it that isn't a plain video:
-   shelves (news, trending, Playables, posts), games, mixes and the topic chips */
-html[data-defeed-home-extras] :is(ytd-browse[page-subtype="home"], div[tab-identifier="FEwhat_to_watch"]) :is(
+/* The next five matter when homeFeed is off: they leave only plain videos on the home page. */
+
+/* playables: games on home, as a shelf or single tiles, and the menu entry */
+html[data-defeed-playables] :is(ytd-browse[page-subtype="home"], div[tab-identifier="FEwhat_to_watch"]) :is(
   ytd-rich-section-renderer,
-  ytd-feed-filter-chip-bar-renderer,
-  ytd-rich-item-renderer:has(a[href*="/playables"], a[href*="start_radio=1"], ytd-post-renderer),
+  ytd-rich-item-renderer,
   ytm-rich-section-renderer,
-  ytm-feed-filter-chip-bar-renderer,
-  ytm-rich-item-renderer:has(a[href*="/playables"], a[href*="start_radio=1"], ytm-post-renderer)
+  ytm-rich-item-renderer
+):has(a[href*="/playables"], mini-game-card-view-model),
+html[data-defeed-playables] ytd-guide-entry-renderer:has(a[href^="/playables"]) {
+  display: none !important;
+}
+
+/* homePosts: community posts, polls, quizzes and images, as a shelf or single tiles */
+html[data-defeed-home-posts] :is(ytd-browse[page-subtype="home"], div[tab-identifier="FEwhat_to_watch"]) :is(
+  ytd-rich-section-renderer,
+  ytd-rich-item-renderer,
+  ytm-rich-section-renderer,
+  ytm-rich-item-renderer
+):has(
+  a[href*="/post/"],
+  ytd-post-renderer,
+  ytd-backstage-post-renderer,
+  ytm-post-renderer,
+  ytm-backstage-post-renderer
+) {
+  display: none !important;
+}
+
+/* homeMixes: mixes and playlists */
+html[data-defeed-home-mixes] :is(ytd-browse[page-subtype="home"], div[tab-identifier="FEwhat_to_watch"]) :is(
+  ytd-rich-item-renderer,
+  ytm-rich-item-renderer
+):has(a[href*="&list="], a[href*="/playlist?list="]) {
+  display: none !important;
+}
+
+/* homeShelves: every other shelf (news, trending), banners and surveys. Shelves with their own switch are left to it. */
+html[data-defeed-home-shelves] :is(ytd-browse[page-subtype="home"], div[tab-identifier="FEwhat_to_watch"]) :is(
+  ytd-rich-section-renderer,
+  ytm-rich-section-renderer
+):not(
+  :has(
+    a[href*="/playables"],
+    mini-game-card-view-model,
+    a[href*="/post/"],
+    ytd-post-renderer,
+    ytd-backstage-post-renderer,
+    ytm-post-renderer,
+    ytm-backstage-post-renderer,
+    a[href*="/shorts/"],
+    [is-shorts]
+  )
+) {
+  display: none !important;
+}
+
+/* homeTopics: the row of topic chips */
+html[data-defeed-home-topics] :is(ytd-browse[page-subtype="home"], div[tab-identifier="FEwhat_to_watch"]) :is(
+  ytd-feed-filter-chip-bar-renderer,
+  ytm-feed-filter-chip-bar-renderer
 ) {
   display: none !important;
 }

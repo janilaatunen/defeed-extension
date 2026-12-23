@@ -28,9 +28,15 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 | Hide end screen suggestions: the grid and cards at the end of a video | Test page |
 | Hide related videos next to the player (playlist and live chat stay) | Live |
 | Hide home feed: the whole home page | Test page (needs a login) |
-| Hide shelves, games and mixes on home: only matters if you turn the home feed back on. Leaves plain videos | Test page (needs a login) |
+| Hide Playables (games): on home and in the side menu | Test page, built from live markup |
+| Hide posts on home: community posts, polls, quizzes, images | Test page, built from live markup |
+| Hide mixes and playlists on home | Test page (needs a login) |
+| Hide news and other shelves on home | Test page (needs a login) |
+| Hide topic chips on home | Test page (needs a login) |
 | Hide comments | Test page |
 | Hide ads on the page: feed, search, next to the player, merch. Not video ads inside the player | Test page (YouTube showed no ads when tested live) |
+
+**Home page with videos only:** turn "Hide home feed" off and leave the other home switches on. While "Hide home feed" is on, the whole page is hidden and those switches make no difference there.
 
 | Reddit (new design only, not old.reddit.com) | Checked |
 |---|---|
