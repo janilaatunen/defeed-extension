@@ -22,11 +22,12 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 
 | YouTube | Checked |
 |---|---|
-| Hide Shorts everywhere: shelves, tiles, nav, channel tab, filter chips | Live: search, nav, channel tab, chip. Not the home and subscription feeds |
-| Block Shorts links (direct load, link click, in-app navigation, channel Shorts tabs) → "Shorts blocked" page | Live, except direct load (test page) |
+| Hide Shorts everywhere: shelves, tiles, nav, tabs, filter chips, and any other link to a Short | Live: search (desktop and mobile), nav, channel tab, chip. Test page: tiles in home, subscriptions, history, playlists and notifications (need a login) |
+| Block Shorts links (direct load, link click, in-app navigation, Shorts tabs of channels, hashtags and subscriptions) → "Shorts blocked" page | Live, except direct load (test page) |
 | Autoplay off: switches YouTube's toggle off, hides end screen and end cards | Live: the toggle. Test page: the end screen |
 | Hide related videos next to the player (playlist and live chat stay) | Live |
-| Hide home feed | Test page (needs a login) |
+| Hide home feed: the whole home page | Test page (needs a login) |
+| Hide shelves, games and mixes on home: only matters if you turn the home feed back on. Leaves plain videos | Test page (needs a login) |
 | Hide comments | Test page |
 | Hide ads on the page: feed, search, next to the player, merch. Not video ads inside the player | Test page (YouTube showed no ads when tested live) |
 

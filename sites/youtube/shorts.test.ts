@@ -2,12 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { blockedPageUrl, isShortsPath } from './shorts';
 
 describe('isShortsPath', () => {
-  it.each(['/shorts', '/shorts/', '/shorts/abc123', '/@someone/shorts', '/channel/UC123/shorts', '/c/name/shorts/'])(
-    'matches %s',
-    (path) => expect(isShortsPath(path)).toBe(true),
-  );
+  it.each([
+    '/shorts',
+    '/shorts/',
+    '/shorts/abc123',
+    '/@someone/shorts',
+    '/channel/UC123/shorts',
+    '/c/name/shorts/',
+    '/hashtag/cats/shorts',
+    '/feed/subscriptions/shorts',
+  ])('matches %s', (path) => expect(isShortsPath(path)).toBe(true));
 
-  it.each(['/', '/watch', '/feed/subscriptions', '/shortsfoo', '/@shorts', '/@someone/videos', '/results'])(
+  it.each(['/', '/watch', '/feed/subscriptions', '/shortsfoo', '/@shorts', '/hashtag/shorts', '/@someone/videos', '/results'])(
     'ignores %s',
     (path) => expect(isShortsPath(path)).toBe(false),
   );

@@ -8,6 +8,7 @@ export const youtube = {
     { id: 'shorts', label: 'Hide Shorts everywhere', default: true },
     { id: 'shortsLinks', label: 'Block Shorts links', default: true },
     { id: 'homeFeed', label: 'Hide home feed', default: true },
+    { id: 'homeExtras', label: 'Hide shelves, games and mixes on home', default: true },
     { id: 'comments', label: 'Hide comments', default: true },
     { id: 'autoplay', label: 'Disable autoplay', default: true },
     { id: 'sidebar', label: 'Hide related videos', default: true },
