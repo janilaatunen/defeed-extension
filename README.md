@@ -62,7 +62,7 @@ The popup has a separate switch for every feature on every site, one pause switc
 |---|---|
 | Firefox desktop | Main target |
 | Zen | Same build as Firefox (Zen is Firefox underneath) |
-| Firefox for Android | Same build; needs signing first (see below) |
+| Firefox for Android | Same build; needs signing first (see [Signing](#signing)) |
 | Chrome / Chromium | Separate build from the same code |
 
 ## Cheat sheet
@@ -75,14 +75,48 @@ npm test               # unit tests (Vitest)
 npm run compile        # type check only
 npm run build:firefox  # build → .output/firefox-mv3
 npm run build          # build → .output/chrome-mv3
-npm run zip:firefox    # zip to upload to AMO for signing
+npm run zip:firefox    # build + zip the extension and its source, no upload
+npm run sign:firefox   # build + sign through AMO → signed .xpi in .output (see Signing)
 ```
 
 **Load a build by hand.**
 - **Firefox:** `about:debugging` → This Firefox → Load Temporary Add-on → `.output/firefox-mv3/manifest.json`. It's removed when Firefox restarts. If a site isn't affected at all, check `about:addons` → Defeed → Permissions: Firefox lets you allow or block each site, and may not allow sites added by an update until you turn them on.
 - **Chrome:** `chrome://extensions` → Developer mode → Load unpacked → `.output/chrome-mv3`.
 
-**Signing:** Firefox only keeps an extension installed for good if Mozilla has signed it. Signing happens through **AMO** (addons.mozilla.org, Mozilla's add-on site). An "unlisted" upload is signed without getting a public page. Not set up yet.
+## Signing
+
+Firefox only keeps an extension installed for good if Mozilla has signed it. Signing happens through **AMO** (addons.mozilla.org, Mozilla's add-on site). An **unlisted** upload is signed without getting a public page. Zen is Firefox underneath, so the same file should work there.
+
+**Status:** the command is set up, but no version has been signed yet.
+
+**Once: create the keys**
+1. Sign in at [addons.mozilla.org](https://addons.mozilla.org) with a Mozilla account.
+2. Open [Manage API Keys](https://addons.mozilla.org/en-US/developers/addon/api/key/) and generate credentials. You get a **JWT issuer** (the key) and a **JWT secret**. Save both in your password manager.
+3. Create a file called `.env` in the repo root with these two lines. Git ignores it; never commit it.
+
+   ```
+   WEB_EXT_API_KEY=<JWT issuer>
+   WEB_EXT_API_SECRET=<JWT secret>
+   ```
+
+**Every time: sign a version**
+1. Raise the version, except for the very first upload: `npm version patch --no-git-tag-version`. AMO refuses a version number it has already seen, even if that version was deleted, and Firefox uses the number to tell which build is newer.
+2. Run the checks from [Short version](#short-version).
+3. Run `npm run sign:firefox`. It builds, uploads the build and its source code (Mozilla requires the source because the build is bundled), waits, and saves the signed `.xpi` file in `.output/`. If it times out waiting for approval, it prints the page where you can download the file later. Don't raise the version for that.
+4. Commit the new version number.
+
+**Install the signed file**
+- **Firefox and Zen:** open `about:addons`, click the cog, choose **Install Add-on From File**, pick the `.xpi`, and click Add.
+- **Firefox for Android:**
+  1. Copy the `.xpi` to the phone.
+  2. Open Settings → About Firefox and tap the Firefox logo five times. This unlocks a hidden menu item.
+  3. Go back to Settings, choose **Install Extension from File**, pick the `.xpi`, and click Add.
+
+**Updates are manual.** Signed unlisted builds don't update by themselves here, so install each new `.xpi` over the old one. Automatic updates would need a hosted update file (`update_url`).
+
+**Rebuild from source (for Mozilla reviewers):** run `npm ci && npm run build:firefox` (tested with Node 22). The result is in `.output/firefox-mv3`.
+
+**Docs used:** [`web-ext sign`](https://extensionworkshop.com/documentation/develop/web-ext-command-reference), [API keys](https://mozilla.github.io/addons-server/topics/api/auth.html), [source code submission](https://extensionworkshop.com/documentation/publish/source-code-submission/), [version numbers](https://blog.mozilla.org/addons/2016/03/09/amo-updates-on-version-number-re-use/), [installing the file](https://extensionworkshop.com/documentation/publish/install-self-distributed/), [updates](https://extensionworkshop.com/documentation/manage/updating-your-extension/), [WXT publishing](https://wxt.dev/guide/essentials/publishing).
 
 ## How it works
 
