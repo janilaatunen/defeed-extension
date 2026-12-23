@@ -52,7 +52,7 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 | Hide notification badges: red counts in the top bar and the "(3)" in the tab title | Test page |
 | Hide ads and promoted posts. Posts in the feed only if LinkedIn is in English. Promoted job listings stay | Test page |
 
-The popup has a separate switch for every feature on every site, one pause switch for all sites, and a master on/off. Click a heading (All sites, YouTube, Reddit, LinkedIn) to fold that section; the count next to it shows how many of its switches are on. On YouTube, related switches also share an all on/off switch (Shorts, Home page, Video page). It shows a short bar in the middle when only some are on, and clicking it then turns them all on. It follows light/dark mode.
+The popup has a separate switch for every feature on every site, one pause switch for all sites, and a master on/off. Click a heading (All sites, YouTube, Reddit, LinkedIn) to fold that section. On YouTube, related switches also share an all on/off switch (Shorts, Home page, Video page). It shows a short bar in the middle when only some are on, and clicking it then turns them all on. It follows light/dark mode.
 
 **Known quirk:** if a YouTube search returns only Shorts, the results look empty and YouTube keeps loading more in the background.
 

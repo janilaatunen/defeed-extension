@@ -64,11 +64,11 @@ fieldset:disabled :is(.row, summary) {
   opacity: 0.45;
 }
 
-/* Section heading: name, how many switches are on, chevron */
+/* Section heading: name and chevron */
 summary {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
   min-height: 44px;
   font-size: 20px;
   font-weight: 700;
@@ -81,22 +81,13 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-summary .count {
-  margin-left: auto;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-
 /* Chevron: points down when open, right when folded */
 summary::after {
   content: '';
   flex: none;
   width: 7px;
   height: 7px;
-  margin: 0 4px 0 6px;
+  margin-right: 4px;
   border: solid var(--muted);
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(-45deg);

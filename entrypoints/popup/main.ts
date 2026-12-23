@@ -53,9 +53,9 @@ function addGroup(parent: HTMLElement, siteId: string, label: string, features: 
   for (const feature of features) addFeature(group, siteId, feature);
 }
 
-// A main section with a heading that folds it. `states` lists its switches, for the count in the heading.
+// A main section with a heading that folds it.
 // Remembers which sections are folded, on this device only.
-function addSection(id: string, label: string, states: (settings: Settings) => boolean[]): HTMLDetailsElement {
+function addSection(id: string, label: string): HTMLDetailsElement {
   const fieldset = addFieldset(container, label);
   fieldsets.push(fieldset);
   const key = `folded:${id}`;
@@ -66,28 +66,18 @@ function addSection(id: string, label: string, states: (settings: Settings) => b
     else localStorage.setItem(key, '1');
   });
   const summary = document.createElement('summary');
-  const name = document.createElement('span');
-  name.textContent = label;
-  const count = document.createElement('span');
-  count.className = 'count';
-  summary.append(name, count);
-  renderers.push((settings) => {
-    const all = states(settings);
-    const on = all.filter(Boolean).length;
-    if (on === 0) count.textContent = 'Off';
-    else count.textContent = on === all.length ? 'On' : `${on} of ${all.length} on`;
-  });
+  summary.textContent = label;
   details.append(summary);
   fieldset.append(details);
   return details;
 }
 
-const everywhere = addSection('all', 'All sites', (settings) => [settings.pause]);
+const everywhere = addSection('all', 'All sites');
 const pause = addSwitch(everywhere, 'Pause before opening', setPause);
 renderers.push((settings) => (pause.checked = settings.pause));
 
 for (const site of sites) {
-  const section = addSection(site.id, site.label, ({ sites }) => Object.values(sites[site.id]!));
+  const section = addSection(site.id, site.label);
   const grouped = new Set<string>();
   for (const feature of site.features) {
     const { group } = feature;
