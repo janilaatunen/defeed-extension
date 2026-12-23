@@ -7,6 +7,7 @@ import {
   resolveSettings,
   setEnabled,
   setFeature,
+  setPause,
   watchSettings,
 } from './settings';
 
@@ -25,6 +26,7 @@ describe('resolveSettings', () => {
   it('returns defaults when nothing is stored', () => {
     expect(resolveSettings(null, testSites)).toEqual({
       enabled: true,
+      pause: true,
       sites: { site: { a: true, b: false } },
     });
   });
@@ -34,7 +36,7 @@ describe('resolveSettings', () => {
       { enabled: false, sites: { site: { a: false, gone: true } } },
       testSites,
     );
-    expect(resolved).toEqual({ enabled: false, sites: { site: { a: false, b: false } } });
+    expect(resolved).toEqual({ enabled: false, pause: true, sites: { site: { a: false, b: false } } });
   });
 });
 
@@ -73,6 +75,12 @@ describe('settings storage', () => {
     const settings = await getSettings();
     expect(settings.enabled).toBe(false);
     expect(settings.sites.youtube?.sidebar).toBe(false);
+  });
+
+  it('round-trips the pause switch without touching features', async () => {
+    const before = await getSettings();
+    await setPause(false);
+    expect(await getSettings()).toEqual({ ...before, pause: false });
   });
 
   it('notifies watchers with resolved settings', async () => {

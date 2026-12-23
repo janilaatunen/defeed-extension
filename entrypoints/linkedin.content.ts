@@ -32,11 +32,11 @@ export default defineContentScript({
   matches: ['*://www.linkedin.com/*'],
   runAt: 'document_start',
   async main() {
-    const isOn = await runSite(linkedin, (isOn) => {
+    await runSite(linkedin, (isOn) => {
       document.documentElement.toggleAttribute('data-defeed-feed-page', isFeedPath(location.pathname));
       if (isOn('badges')) markBadges();
       if (isOn('promoted')) markPromotedPosts();
     });
-    await pauseBeforeOpening(linkedin, isOn);
+    await pauseBeforeOpening(linkedin);
   },
 });

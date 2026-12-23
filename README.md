@@ -15,7 +15,7 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 
 "Live" means checked on the real site, logged out, on desktop. "Test page" means checked only on a stand-in page.
 
-**Pause before opening:** opening a site first shows "Open Reddit?" with **Never mind** (works right away) and **Continue** (unlocks after 5 seconds).
+**Pause before opening** (one switch for all sites): opening a site first shows "Open Reddit?" with **Never mind** (works right away) and **Continue** (unlocks after 5 seconds).
 - **How often:** once per visit, per site and device. A visit ends 15 minutes after you last used the site.
 - **When it stays out of the way:** tabs that are already open, and sign-in pages.
 - **Checked:** live on YouTube in Chromium. Test page for Reddit and LinkedIn. Not in Firefox yet.
@@ -24,7 +24,8 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 |---|---|
 | Hide Shorts everywhere: shelves, tiles, nav, tabs, filter chips, and any other link to a Short | Live: search (desktop and mobile), nav, channel tab, chip. Test page: tiles in home, subscriptions, history, playlists and notifications (need a login) |
 | Block Shorts links (direct load, link click, in-app navigation, Shorts tabs of channels, hashtags and subscriptions) → "Shorts blocked" page | Live, except direct load (test page) |
-| Autoplay off: switches YouTube's toggle off, hides end screen and end cards | Live: the toggle. Test page: the end screen |
+| Autoplay off: switches YouTube's toggle off | Live |
+| Hide end screen suggestions: the grid and cards at the end of a video | Test page |
 | Hide related videos next to the player (playlist and live chat stay) | Live |
 | Hide home feed: the whole home page | Test page (needs a login) |
 | Hide shelves, games and mixes on home: only matters if you turn the home feed back on. Leaves plain videos | Test page (needs a login) |
@@ -45,7 +46,7 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 | Hide notification badges: red counts in the top bar and the "(3)" in the tab title | Test page |
 | Hide ads and promoted posts. Posts in the feed only if LinkedIn is in English | Test page |
 
-The popup has a switch per feature and a master on/off, and follows light/dark mode.
+The popup has a separate switch for every feature on every site, one pause switch for all sites, and a master on/off. It follows light/dark mode.
 
 **Known quirk:** if a YouTube search returns only Shorts, the results look empty and YouTube keeps loading more in the background.
 
@@ -81,7 +82,7 @@ npm run zip:firefox    # zip to upload to AMO for signing
 
 - **Hiding:** for each feature that's on, the extension puts an attribute on the page's `<html>` element (for example `data-defeed-comments`). The site's CSS file hides elements only while that attribute is there. CSS applies instantly and keeps working as YouTube redraws the page.
 - **What CSS can't do:** each site has a small **content script**, code the extension runs inside that site's pages: `entrypoints/<site>.content.ts`. It handles things like recognising a page by its address, finding a "Shorts" chip or "Promoted" label by its text, clicking autoplay off, and sending Shorts links to the "Shorts blocked" page (`entrypoints/blocked/`).
-- **Settings:** one object holds a master on/off switch plus on/off per feature. It's saved to `storage.sync`, the browser's synced extension storage. A feature added in a later version starts at its default.
+- **Settings:** one object holds a master on/off switch, the pause switch, and on/off per feature. It's saved to `storage.sync`, the browser's synced extension storage. A feature added in a later version starts at its default.
 - **Stack:** [WXT](https://wxt.dev), a framework that builds one codebase for Firefox and Chrome, with TypeScript. **MV3** (Manifest V3) is the current extension format both browsers use.
 
 ## Where things are

@@ -52,7 +52,7 @@ export default defineContentScript({
 
     // A Short is already on its way to the blocked page.
     if (isOn('shortsLinks') && isShortsPath(location.pathname)) return;
-    await pauseBeforeOpening(youtube, isOn);
+    await pauseBeforeOpening(youtube);
 
     // Stop Shorts links before YouTube's router handles the click.
     document.addEventListener(

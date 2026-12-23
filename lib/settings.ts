@@ -4,6 +4,8 @@ import { sites as allSites } from '@/sites';
 
 export interface Settings {
   enabled: boolean;
+  // Pause before opening: one switch for all sites.
+  pause: boolean;
   sites: Record<string, Record<string, boolean>>;
 }
 
@@ -14,7 +16,7 @@ const item = storage.defineItem<StoredSettings>('sync:settings', { fallback: nul
 // Fills in defaults for anything missing, so features added in a later
 // version start at their default, and drops ids that no longer exist.
 export function resolveSettings(stored: StoredSettings, sites: Site[] = allSites): Settings {
-  const resolved: Settings = { enabled: stored?.enabled ?? true, sites: {} };
+  const resolved: Settings = { enabled: stored?.enabled ?? true, pause: stored?.pause ?? true, sites: {} };
   for (const site of sites) {
     const storedSite = stored?.sites?.[site.id] ?? {};
     resolved.sites[site.id] = Object.fromEntries(
@@ -35,6 +37,11 @@ export async function getSettings(): Promise<Settings> {
 export async function setEnabled(enabled: boolean): Promise<void> {
   const settings = await getSettings();
   await item.setValue({ ...settings, enabled });
+}
+
+export async function setPause(pause: boolean): Promise<void> {
+  const settings = await getSettings();
+  await item.setValue({ ...settings, pause });
 }
 
 export async function setFeature(siteId: string, featureId: string, on: boolean): Promise<void> {

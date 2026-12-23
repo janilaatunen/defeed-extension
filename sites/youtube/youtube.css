@@ -87,12 +87,13 @@ html[data-defeed-comments] :is(
   display: none !important;
 }
 
-/* autoplay: end-screen grid, end cards and autoplay countdown (the toggle itself is switched off in JS) */
-html[data-defeed-autoplay] :is(
-  .html5-endscreen,
-  .ytp-ce-element,
-  .ytp-autonav-endscreen-countdown-overlay
-) {
+/* autoplay: the countdown to the next video (the toggle itself is switched off in JS) */
+html[data-defeed-autoplay] .ytp-autonav-endscreen-countdown-overlay {
+  display: none !important;
+}
+
+/* endScreen: suggestion grid and cards at the end of a video */
+html[data-defeed-end-screen] :is(.html5-endscreen, .ytp-ce-element) {
   display: none !important;
 }
 

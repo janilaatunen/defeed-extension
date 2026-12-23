@@ -8,11 +8,11 @@ export default defineContentScript({
   matches: ['*://www.reddit.com/*'],
   runAt: 'document_start',
   async main() {
-    const isOn = await runSite(reddit, () => {
+    await runSite(reddit, () => {
       const root = document.documentElement;
       root.toggleAttribute('data-defeed-feed-page', isFeedPath(location.pathname));
       root.toggleAttribute('data-defeed-post-page', isPostPath(location.pathname));
     });
-    await pauseBeforeOpening(reddit, isOn);
+    await pauseBeforeOpening(reddit);
   },
 });

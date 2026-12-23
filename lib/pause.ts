@@ -1,5 +1,5 @@
 import type { Site } from './features';
-import type { IsOn } from './run';
+import { getSettings } from './settings';
 import { isVisiting, markUsed } from './visits';
 
 const MARK_INTERVAL_MS = 60 * 1000;
@@ -11,9 +11,10 @@ export function isSignInPath(pathname: string): boolean {
 }
 
 // Runs once per page load, so a tab that's already open is never interrupted.
-export async function pauseBeforeOpening(site: Site, isOn: IsOn): Promise<void> {
+export async function pauseBeforeOpening(site: Site): Promise<void> {
   if (isSignInPath(location.pathname)) return;
-  if (isOn('pause') && !(await isVisiting(site.id))) {
+  const { enabled, pause } = await getSettings();
+  if (enabled && pause && !(await isVisiting(site.id))) {
     const params = new URLSearchParams({ site: site.id, to: location.href });
     location.replace(`${browser.runtime.getURL('/pause.html')}?${params}`);
     return;
