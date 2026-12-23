@@ -9,14 +9,14 @@
 html[data-defeed-shorts] :is(
   ytd-reel-shelf-renderer,
   ytd-rich-shelf-renderer[is-shorts],
-  ytd-rich-section-renderer:has([is-shorts], ytm-shorts-lockup-view-model),
+  ytd-rich-section-renderer:has([is-shorts], ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
   grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
   ytd-guide-entry-renderer:has(a[title="Shorts"]),
   ytd-mini-guide-entry-renderer[aria-label="Shorts"],
   yt-tab-shape[tab-title="Shorts"],
   [data-defeed-short-chip],
   ytm-reel-shelf-renderer,
-  ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+  ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
   ytm-pivot-bar-item-renderer:has(.pivot-shorts),
   ytm-chip-cloud-chip-renderer:has([aria-label="Shorts"])
 ) {
@@ -50,6 +50,8 @@ html[data-defeed-shorts] :is(
 html[data-defeed-shorts] :is(
   ytm-shorts-lockup-view-model,
   ytm-shorts-lockup-view-model-v2,
+  ytd-reel-item-renderer,
+  ytm-reel-item-renderer,
   a[href*="/shorts/"],
   a[href$="/shorts"]
 ) {
@@ -77,12 +79,11 @@ html[data-defeed-playables] ytd-guide-entry-renderer:has(a[href^="/playables"]) 
   display: none !important;
 }
 
-/* homePosts: community posts, polls, quizzes and images, as a shelf or single tiles */
+/* homePosts: community posts, polls, quizzes and images. Tiles, and shelves of posts without videos */
 html[data-defeed-home-posts] :is(ytd-browse[page-subtype="home"], div[tab-identifier="FEwhat_to_watch"]) :is(
-  ytd-rich-section-renderer,
   ytd-rich-item-renderer,
-  ytm-rich-section-renderer,
-  ytm-rich-item-renderer
+  ytm-rich-item-renderer,
+  :is(ytd-rich-section-renderer, ytm-rich-section-renderer):not(:has(a[href*="/watch"]))
 ):has(
   a[href*="/post/"],
   ytd-post-renderer,
@@ -101,7 +102,8 @@ html[data-defeed-home-mixes] :is(ytd-browse[page-subtype="home"], div[tab-identi
   display: none !important;
 }
 
-/* homeShelves: every other shelf (news, trending), banners and surveys. Shelves with their own switch are left to it. */
+/* homeShelves: every other shelf (news, trending), banners and surveys.
+   Shelves of only games, Shorts or posts have their own switch and are left to it. */
 html[data-defeed-home-shelves] :is(ytd-browse[page-subtype="home"], div[tab-identifier="FEwhat_to_watch"]) :is(
   ytd-rich-section-renderer,
   ytm-rich-section-renderer
@@ -109,13 +111,16 @@ html[data-defeed-home-shelves] :is(ytd-browse[page-subtype="home"], div[tab-iden
   :has(
     a[href*="/playables"],
     mini-game-card-view-model,
+    [is-shorts],
+    ytm-shorts-lockup-view-model,
+    ytm-shorts-lockup-view-model-v2
+  ),
+  :not(:has(a[href*="/watch"])):has(
     a[href*="/post/"],
     ytd-post-renderer,
     ytd-backstage-post-renderer,
     ytm-post-renderer,
-    ytm-backstage-post-renderer,
-    a[href*="/shorts/"],
-    [is-shorts]
+    ytm-backstage-post-renderer
   )
 ) {
   display: none !important;
