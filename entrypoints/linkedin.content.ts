@@ -1,4 +1,5 @@
 import '@/sites/linkedin/linkedin.css';
+import { pauseBeforeOpening } from '@/lib/pause';
 import { runSite } from '@/lib/run';
 import { linkedin } from '@/sites/linkedin/features';
 import { isBadgeText, isFeedPath, isPromotedLabel, stripTitleCount } from '@/sites/linkedin/rules';
@@ -31,10 +32,11 @@ export default defineContentScript({
   matches: ['*://www.linkedin.com/*'],
   runAt: 'document_start',
   async main() {
-    await runSite(linkedin, (isOn) => {
+    const isOn = await runSite(linkedin, (isOn) => {
       document.documentElement.toggleAttribute('data-defeed-feed-page', isFeedPath(location.pathname));
       if (isOn('badges')) markBadges();
       if (isOn('promoted')) markPromotedPosts();
     });
+    await pauseBeforeOpening(linkedin, isOn);
   },
 });

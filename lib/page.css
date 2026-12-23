@@ -1,3 +1,4 @@
+/* Shared by the extension's own full pages: entrypoints/blocked and entrypoints/pause. */
 :root {
   --bg: #defeed;
   --fg: #0f3d3a;
@@ -66,7 +67,19 @@ button {
   color: var(--button-fg);
 }
 
-a {
+a,
+button.secondary {
   border: 2px solid currentColor;
+  background: none;
   color: var(--fg);
+}
+
+button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+:is(a, button):focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
 }

@@ -1,0 +1,41 @@
+import { markUsed, onUsed } from '@/lib/visits';
+import { sites } from '@/sites';
+
+const WAIT_SECONDS = 5;
+
+const params = new URLSearchParams(location.search);
+const site = sites.find((s) => s.id === params.get('site'));
+const to = params.get('to') ?? '';
+const leave = document.querySelector<HTMLButtonElement>('#leave')!;
+const proceed = document.querySelector<HTMLButtonElement>('#continue')!;
+
+leave.addEventListener('click', async () => {
+  if (history.length > 1) return history.back();
+  // Closing the only tab would close the whole window.
+  const [tab, tabs] = await Promise.all([browser.tabs.getCurrent(), browser.tabs.query({ currentWindow: true })]);
+  if (tabs.length === 1) await browser.tabs.create({});
+  if (tab?.id !== undefined) await browser.tabs.remove(tab.id);
+});
+
+if (site && /^https?:\/\//.test(to)) {
+  const title = `Open ${site.label}?`;
+  document.querySelector('#title')!.textContent = title;
+  document.title = `${title} · Defeed`;
+
+  // Also runs when you continue in another tab, so restored tabs don't each need a click.
+  onUsed(site.id, () => location.replace(to));
+  proceed.addEventListener('click', () => markUsed(site.id));
+
+  // Counts down only while you're looking at the page.
+  let left = WAIT_SECONDS;
+  const showLeft = () => (proceed.textContent = left > 0 ? `Continue in ${left}` : 'Continue');
+  showLeft();
+  const timer = setInterval(() => {
+    if (document.hidden) return;
+    left -= 1;
+    showLeft();
+    if (left > 0) return;
+    clearInterval(timer);
+    proceed.disabled = false;
+  }, 1000);
+}

@@ -5,11 +5,20 @@ export default defineConfig({
   manifest: {
     name: 'Defeed',
     permissions: ['storage'],
-    // The Shorts block page must be reachable from YouTube for the content script to navigate to it.
+    // Extension pages must be reachable from a site for its content script to navigate to them.
     web_accessible_resources: [
       {
         resources: ['blocked.html'],
         matches: ['*://www.youtube.com/*', '*://m.youtube.com/*'],
+      },
+      {
+        resources: ['pause.html'],
+        matches: [
+          '*://www.youtube.com/*',
+          '*://m.youtube.com/*',
+          '*://www.reddit.com/*',
+          '*://www.linkedin.com/*',
+        ],
       },
     ],
     browser_specific_settings: {

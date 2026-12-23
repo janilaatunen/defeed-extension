@@ -1,4 +1,5 @@
 import '@/sites/youtube/youtube.css';
+import { pauseBeforeOpening } from '@/lib/pause';
 import { runSite } from '@/lib/run';
 import { youtube } from '@/sites/youtube/features';
 import { blockedPageUrl, isShortsPath } from '@/sites/youtube/shorts';
@@ -46,6 +47,10 @@ export default defineContentScript({
       if (isOn('shorts')) markShortsChips();
       turnOffAutoplay(() => isOn('autoplay'));
     });
+
+    // A Short is already on its way to the blocked page.
+    if (isOn('shortsLinks') && isShortsPath(location.pathname)) return;
+    await pauseBeforeOpening(youtube, isOn);
 
     // Stop Shorts links before YouTube's router handles the click.
     document.addEventListener(

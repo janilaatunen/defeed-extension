@@ -18,6 +18,7 @@ Test site rules by loading `.output/chrome-mv3` in Playwright Chromium. If a sit
 - Put hiding rules in the site's CSS file. Use JS in `entrypoints/<site>.content.ts` only for what CSS cannot do (matching text, clicking).
 - Key every rule off `html[data-defeed-<kebab-feature-id>]`; `lib/apply.ts` sets the attributes.
 - Start every content script with `runSite()` (`lib/run.ts`); it owns settings, attributes and the page observer.
+- Call `pauseBeforeOpening()` (`lib/pause.ts`) after `runSite()`, give the site a `pause` feature, and list its URLs under `pause.html` in `wxt.config.ts`.
 - Never rename a feature `id`; it is the stored settings key (`lib/settings.ts`).
 - Prefer custom element tag names (`ytd-*`, `ytm-*`) over class names.
 - Cover desktop (`www.youtube.com`) and mobile (`m.youtube.com`) for every YouTube feature.

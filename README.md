@@ -2,7 +2,7 @@
 
 # Defeed
 
-My own browser extension that hides the distracting parts of websites: Shorts, home feeds, comments, autoplay, recommended videos. It replaces Unhook, and covers YouTube, Reddit and LinkedIn.
+My own browser extension that hides the distracting parts of websites: Shorts, home feeds, comments, autoplay, recommended videos. It also asks you to pause before opening a site. It replaces Unhook, and covers YouTube, Reddit and LinkedIn.
 
 ## Short version
 
@@ -14,6 +14,11 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 ## What works
 
 "Live" means checked on the real site, logged out, on desktop. "Test page" means checked only on a stand-in page.
+
+**Pause before opening:** opening a site first shows "Open Reddit?" with **Never mind** (works right away) and **Continue** (unlocks after 5 seconds).
+- **How often:** once per visit, per site and device. A visit ends 15 minutes after you last used the site.
+- **When it stays out of the way:** tabs that are already open, and sign-in pages.
+- **Checked:** live on YouTube in Chromium. Test page for Reddit and LinkedIn. Not in Firefox yet.
 
 | YouTube | Checked |
 |---|---|
@@ -87,12 +92,15 @@ sites/youtube/shorts.ts     which URLs count as Shorts
 sites/reddit/pages.ts       which URLs are feeds or posts
 sites/linkedin/rules.ts     which URLs are feeds, what counts as a badge or "Promoted"
 sites/index.ts              list of all sites
+lib/pause.ts                when to pause, and which sign-in pages to skip
+lib/visits.ts               how long a visit lasts (15 minutes)
+entrypoints/pause/          the pause page and its 5-second wait
 entrypoints/                content scripts, Shorts blocked page, popup, background script (stub)
 lib/                        settings storage and the code every site shares
 assets/icon.svg             icon source; PNGs in public/icon/ are exported from it
 ```
 
-**Add a site:** create `sites/<site>/` with `features.ts` and `<site>.css`, add it to `sites/index.ts`, then add an `entrypoints/<site>.content.ts` that matches the site's URLs and calls `runSite`. The popup picks it up by itself.
+**Add a site:** create `sites/<site>/` with `features.ts` and `<site>.css`, add it to `sites/index.ts`, then add an `entrypoints/<site>.content.ts` that matches the site's URLs and calls `runSite` and `pauseBeforeOpening`. Add the URLs to the `pause.html` entry in `wxt.config.ts` too. The popup picks it up by itself.
 
 ## Icon
 
