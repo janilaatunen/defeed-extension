@@ -15,7 +15,8 @@ export function stripTitleCount(title: string): string {
   return title.replace(/^\(\d+\+?\)\s+/, '');
 }
 
-// English interface only.
+// English and Finnish interface only. The Finnish word comes from other LinkedIn extensions (see README credits),
+// none of which list a Finnish "Promoted by" form.
 export function isPromotedLabel(text: string): boolean {
-  return /^(?:Promoted|Sponsored)(?: by .+)?$/.test(text.trim());
+  return /^(?:(?:Promoted|Sponsored)(?: by .+)?|Mainostettu)$/.test(text.trim());
 }

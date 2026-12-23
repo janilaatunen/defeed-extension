@@ -26,10 +26,17 @@ describe('stripTitleCount', () => {
 });
 
 describe('isPromotedLabel', () => {
-  it.each(['Promoted', ' Sponsored ', 'Promoted by Acme'])('matches "%s"', (text) =>
+  it.each(['Promoted', ' Sponsored ', 'Promoted by Acme', 'Mainostettu', ' Mainostettu '])('matches "%s"', (text) =>
     expect(isPromotedLabel(text)).toBe(true),
   );
-  it.each(['I got promoted', 'Promoted to Lead Designer', ''])('ignores "%s"', (text) =>
-    expect(isPromotedLabel(text)).toBe(false),
-  );
+  it.each([
+    'I got promoted',
+    'Promoted to Lead Designer',
+    '',
+    'Mainostettu tapahtuma järjestetään huomenna',
+    'Paljon mainostettu uutuus',
+    'mainostettu',
+    'Mainostettua',
+    'Mainos',
+  ])('ignores "%s"', (text) => expect(isPromotedLabel(text)).toBe(false));
 });
