@@ -51,7 +51,7 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 | Hide home feed ("For you" and "Network" tabs). "Start a post" stays | Test page |
 | Hide news and suggestions: the right column on the home page | Test page |
 | Hide notification badges: red counts in the top bar and the "(3)" in the tab title | Test page |
-| Hide ads and promoted posts. Posts in the feed only if LinkedIn is in English. Promoted job listings stay | Test page |
+| Hide ads and promoted posts. Posts in the feed only if LinkedIn is in English or Finnish. Promoted job listings stay | Test page |
 
 The popup has a separate switch for every feature on every site, one pause switch for all sites, and a master on/off that also turns off the pause. Click a heading (All sites, YouTube, Reddit, LinkedIn) to fold that section. On YouTube, related switches also share an all on/off switch (Shorts, Home page, Video page). It shows a short bar in the middle when only some are on, and clicking it then turns them all on. It follows light/dark mode.
 
@@ -131,4 +131,5 @@ Neutral greys that follow the browser's light or dark mode, set in `lib/theme.cs
 MIT, see [LICENSE](LICENSE). The selectors were written with these as reference only, no code copied:
 - **YouTube:** [ublock-hide-yt-shorts](https://github.com/gijsdev/ublock-hide-yt-shorts), [Remove YouTube Suggestions](https://github.com/lawrencehook/remove-youtube-suggestions), [EasyList](https://github.com/easylist/easylist) (ads).
 - **Reddit and LinkedIn:** [News Feed Eradicator lists](https://github.com/jordwest/news-feed-eradicator-lists), [EasyList](https://github.com/easylist/easylist), [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets), [AdGuard Base](https://github.com/AdguardTeam/FiltersRegistry).
+- **LinkedIn's Finnish "Mainostettu" label:** [FeedSponsorBlock](https://github.com/Hogwai/FeedSponsorBlock), [Hide n' Seek](https://github.com/damianmgarcia/Hide-n-Seek).
 - **LinkedIn badges:** [LinkedOut](https://github.com/jackieoliver/linkedout).
