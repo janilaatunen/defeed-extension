@@ -7,7 +7,8 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 ## Short version
 
 - **Status:** pre-alpha. YouTube is partly tested on the live site; Reddit and LinkedIn are not tested live yet. Everything is on by default; change it from the toolbar popup.
-- **Try it:** `npm install && npm run dev:firefox` opens Firefox with the extension loaded.
+- **Try it:** in a clone of this repo, `npm install && npm run dev:firefox` opens Firefox with the extension loaded. Needs Node 22 (22.12 or newer) or 24.
+- **Privacy:** no data collection or tracking (see [Privacy](#privacy)).
 - **Before committing:** `npm run compile && npm test && npm run build && npm run build:firefox`
 - **Fix a broken rule:** edit `sites/<site>/<site>.css`, for example `sites/youtube/youtube.css`.
 
@@ -15,7 +16,7 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 
 "Live" means checked on the real site, logged out, on desktop. "Test page" means checked only on a stand-in page. Live checks were done in Chromium. In Firefox (desktop), the main features were checked on test pages only.
 
-**Pause before opening** (one switch for all sites): opening a site first shows "Open Reddit?" with **Never mind** (works right away) and **Continue** (unlocks after 5 seconds).
+**Pause before opening** (one switch for all sites): opening a site first shows "Open Reddit?" with **Never mind** (works right away) and **Continue** (unlocks after 5 seconds with the page in view).
 - **How often:** once per visit, per site and device. A visit ends 15 minutes after you last used the site.
 - **When it stays out of the way:** tabs that are already open, sign-in pages, and email verification or password reset links.
 - **Checked:** live on YouTube in Chromium. Test pages for all three sites in Firefox and Chromium.
@@ -52,7 +53,7 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 | Hide notification badges: red counts in the top bar and the "(3)" in the tab title | Test page |
 | Hide ads and promoted posts. Posts in the feed only if LinkedIn is in English. Promoted job listings stay | Test page |
 
-The popup has a separate switch for every feature on every site, one pause switch for all sites, and a master on/off. Click a heading (All sites, YouTube, Reddit, LinkedIn) to fold that section. On YouTube, related switches also share an all on/off switch (Shorts, Home page, Video page). It shows a short bar in the middle when only some are on, and clicking it then turns them all on. It follows light/dark mode.
+The popup has a separate switch for every feature on every site, one pause switch for all sites, and a master on/off that also turns off the pause. Click a heading (All sites, YouTube, Reddit, LinkedIn) to fold that section. On YouTube, related switches also share an all on/off switch (Shorts, Home page, Video page). It shows a short bar in the middle when only some are on, and clicking it then turns them all on. It follows light/dark mode.
 
 **Known quirk:** if a YouTube search returns only Shorts, the results look empty and YouTube keeps loading more in the background.
 
@@ -84,6 +85,12 @@ npm run zip:firefox    # zip to upload to AMO for signing
 
 **Signing:** Firefox only keeps an extension installed for good if Mozilla has signed it. Signing happens through **AMO** (addons.mozilla.org, Mozilla's add-on site). An "unlisted" upload is signed without getting a public page. Not set up yet.
 
+## Privacy
+
+- **No data collection:** Defeed has no server, analytics or tracking.
+- **Permissions:** `storage`, to save your settings, and access to the YouTube, Reddit and LinkedIn pages it changes.
+- **What it saves:** your switches, in the browser's synced extension storage, so your browser account may sync them between your devices. When you last used each site, and which popup sections are folded, stay on the device.
+
 ## How it works
 
 - **Hiding:** for each feature that's on, the extension puts an attribute on the page's `<html>` element (for example `data-defeed-comments`). The site's CSS file hides elements only while that attribute is there. CSS applies instantly and keeps working as YouTube redraws the page.
@@ -109,7 +116,7 @@ lib/                        settings storage and the code every site shares
 assets/icon.svg             icon source; PNGs in public/icon/ are exported from it
 ```
 
-**Add a site:** create `sites/<site>/` with `features.ts` and `<site>.css`, add it to `sites/index.ts`, then add an `entrypoints/<site>.content.ts` that matches the site's URLs and calls `runSite` and `pauseBeforeOpening`. Add the URLs to the `pause.html` entry in `wxt.config.ts` too. The popup picks it up by itself.
+**Add a site:** create `sites/<site>/` with `features.ts` and `<site>.css`, add it to `sites/index.ts`, then add an `entrypoints/<site>.content.ts` that matches the site's URLs and calls `runSite` and `pauseBeforeOpening`. Add the URLs to the `pause.html` entry in `wxt.config.ts` too, and check that `lib/pause.ts` skips the site's sign-in pages. The popup picks it up by itself.
 
 ## Icon
 

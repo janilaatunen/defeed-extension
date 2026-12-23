@@ -10,6 +10,8 @@ Run after every change:
 npm run compile && npm test && npm run build && npm run build:firefox
 ```
 
+Run one test file with `npx vitest run <path>`. Keep tests next to the code as `<name>.test.ts`.
+
 Test site rules by loading `.output/chrome-mv3` in Playwright Chromium. If a site is unreachable or needs a login, serve stub markup via `context.route()` and report the live site as unverified.
 
 ## Sites and features
@@ -18,15 +20,29 @@ Test site rules by loading `.output/chrome-mv3` in Playwright Chromium. If a sit
 - Put hiding rules in the site's CSS file. Use JS in `entrypoints/<site>.content.ts` only for what CSS cannot do (matching text, clicking).
 - Key every rule off `html[data-defeed-<kebab-feature-id>]`; `lib/apply.ts` sets the attributes.
 - Start every content script with `runSite()` (`lib/run.ts`); it owns settings, attributes and the page observer.
-- Call `pauseBeforeOpening()` (`lib/pause.ts`) after `runSite()` and list its URLs under `pause.html` in `wxt.config.ts`.
+- Call `pauseBeforeOpening()` (`lib/pause.ts`) after `runSite()` and list its URLs under `pause.html` in `wxt.config.ts`. Add the site's sign-in paths to `SIGN_IN_PATH` so logins are never interrupted.
 - Never rename a feature `id`; it is the stored settings key (`lib/settings.ts`).
-- Prefer custom element tag names (`ytd-*`, `ytm-*`) over class names.
+- Prefer custom element tag names (`ytd-*`, `ytm-*`, `shreddit-*`) over class names. LinkedIn's class names are hashed; use ids, `componentkey` and `data-*` there.
 - Cover desktop (`www.youtube.com`) and mobile (`m.youtube.com`) for every YouTube feature.
+
+## Privacy
+
+- Ask before adding a permission, a new host or any network request. The manifest declares that no data is collected (`data_collection_permissions`), and the README promises it.
+- Keep visit times in `local:` storage; only settings go in `sync:`.
+
+## README
+
+- Update `README.md` in the same change as the behavior it describes.
+- In the "Checked" columns, write "Live" only for what was checked on the real site; otherwise write "Test page".
+
+## Releases
+
+- Never upload to AMO or change the version unless asked; a listed version is public.
 
 ## Licensing
 
 - Never copy code from MPL, GPL, AGPL or unlicensed projects; use them as reference only.
-- Credit selector sources in the header comment of the site CSS file.
+- Credit selector sources in the header comment of the site CSS file and in the README.
 
 ## Fixed values
 
