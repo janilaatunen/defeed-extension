@@ -41,7 +41,10 @@ if (site && /^https?:\/\//.test(to)) {
 
   // Counts down only while you're looking at the page.
   let left = WAIT_SECONDS;
-  const showLeft = () => (proceed.textContent = left > 0 ? `Continue in ${left}` : 'Continue');
+  const showLeft = () => {
+    proceed.textContent = left > 0 ? `Continue in ${left}` : 'Continue';
+    proceed.style.setProperty('--progress', String(1 - left / WAIT_SECONDS));
+  };
   showLeft();
   const timer = setInterval(() => {
     if (document.hidden) return;

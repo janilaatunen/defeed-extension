@@ -1,0 +1,23 @@
+/* Shared by the popup and the full pages. Everything is neutral grey; #DEFEED (--accent) is a
+   rare highlight: the icon, the master switch and the pause countdown. */
+:root {
+  --bg: #fafafa;
+  --fg: #1a1a1a;
+  --muted: #666666;
+  --line: #e0e0e0;
+  --track-off: #8a8a8a;
+  --accent: #defeed;
+  --countdown: #defeed;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1c;
+    --fg: #ededed;
+    --muted: #a3a3a3;
+    --line: #363636;
+    --track-off: #787878;
+    --countdown: #3b4a43;
+  }
+}

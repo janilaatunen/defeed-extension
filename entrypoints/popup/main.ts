@@ -53,14 +53,11 @@ function addGroup(parent: HTMLElement, siteId: string, label: string, features: 
   for (const feature of features) addFeature(group, siteId, feature);
 }
 
-function addSection(label: string): HTMLFieldSetElement {
+// A main section with a heading that folds it. `states` lists its switches, for the count in the heading.
+// Remembers which sections are folded, on this device only.
+function addSection(id: string, label: string, states: (settings: Settings) => boolean[]): HTMLDetailsElement {
   const fieldset = addFieldset(container, label);
   fieldsets.push(fieldset);
-  return fieldset;
-}
-
-// Remembers which sites are folded, on this device only.
-function addFoldable(parent: HTMLElement, id: string, label: string): HTMLDetailsElement {
   const key = `folded:${id}`;
   const details = document.createElement('details');
   details.open = !localStorage.getItem(key);
@@ -69,23 +66,28 @@ function addFoldable(parent: HTMLElement, id: string, label: string): HTMLDetail
     else localStorage.setItem(key, '1');
   });
   const summary = document.createElement('summary');
-  summary.className = 'heading';
-  summary.textContent = label;
+  const name = document.createElement('span');
+  name.textContent = label;
+  const count = document.createElement('span');
+  count.className = 'count';
+  summary.append(name, count);
+  renderers.push((settings) => {
+    const all = states(settings);
+    const on = all.filter(Boolean).length;
+    if (on === 0) count.textContent = 'Off';
+    else count.textContent = on === all.length ? 'On' : `${on} of ${all.length} on`;
+  });
   details.append(summary);
-  parent.append(details);
+  fieldset.append(details);
   return details;
 }
 
-const everywhere = addSection('All sites');
-const heading = document.createElement('div');
-heading.className = 'heading';
-heading.textContent = 'All sites';
-everywhere.append(heading);
+const everywhere = addSection('all', 'All sites', (settings) => [settings.pause]);
 const pause = addSwitch(everywhere, 'Pause before opening', setPause);
 renderers.push((settings) => (pause.checked = settings.pause));
 
 for (const site of sites) {
-  const section = addFoldable(addSection(site.label), site.id, site.label);
+  const section = addSection(site.id, site.label, ({ sites }) => Object.values(sites[site.id]!));
   const grouped = new Set<string>();
   for (const feature of site.features) {
     const { group } = feature;

@@ -1,29 +1,12 @@
 /* Shared by the extension's own full pages: entrypoints/blocked and entrypoints/pause. */
-:root {
-  --bg: #defeed;
-  --fg: #0f3d3a;
-  --muted: #3f6b67;
-  --button-bg: #0f3d3a;
-  --button-fg: #defeed;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1f1e;
-    --fg: #defeed;
-    --muted: #9fc7c0;
-    --button-bg: #defeed;
-    --button-fg: #0f1f1e;
-  }
-}
+@import './theme.css';
 
 body {
   margin: 0;
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 16px;
+  padding: 24px;
   box-sizing: border-box;
   font: 16px/1.5 system-ui, sans-serif;
   background: var(--bg);
@@ -32,16 +15,20 @@ body {
 
 main {
   text-align: center;
-  max-width: 360px;
+  max-width: 400px;
 }
 
 h1 {
-  margin: 16px 0 4px;
-  font-size: 24px;
+  margin: 28px 0 4px;
+  font-size: 32px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 p {
-  margin: 0 0 24px;
+  margin: 0 0 32px;
+  font-size: 18px;
   color: var(--muted);
 }
 
@@ -54,32 +41,59 @@ p {
 
 button,
 a {
+  box-sizing: border-box;
+  min-width: 148px;
+  padding: 11px 20px;
+  border: 1px solid var(--fg);
+  border-radius: 10px;
   font: inherit;
-  padding: 10px 18px;
-  border-radius: 999px;
-  cursor: pointer;
+  font-weight: 550;
   text-decoration: none;
+  cursor: pointer;
 }
 
 button {
-  border: 0;
-  background: var(--button-bg);
-  color: var(--button-fg);
+  background: var(--fg);
+  color: var(--bg);
 }
 
 a,
 button.secondary {
-  border: 2px solid currentColor;
+  border-color: var(--track-off);
   background: none;
   color: var(--fg);
 }
 
+/* Fills from the left while you wait; --progress goes from 0 to 1 (entrypoints/pause/main.ts) */
+#continue {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+#continue::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--countdown);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  transition: transform 1s linear;
+}
+
 button:disabled {
-  color: var(--muted);
   cursor: default;
 }
 
 :is(a, button):focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #continue::before {
+    transition: none;
+  }
 }

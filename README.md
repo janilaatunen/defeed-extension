@@ -52,7 +52,7 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 | Hide notification badges: red counts in the top bar and the "(3)" in the tab title | Test page |
 | Hide ads and promoted posts. Posts in the feed only if LinkedIn is in English. Promoted job listings stay | Test page |
 
-The popup has a separate switch for every feature on every site, one pause switch for all sites, and a master on/off. Click a site's name to fold it. On YouTube, related switches also share an all on/off switch (Shorts, Home page, Video page). It shows a short bar in the middle when only some are on, and clicking it then turns them all on. It follows light/dark mode.
+The popup has a separate switch for every feature on every site, one pause switch for all sites, and a master on/off. Click a heading (All sites, YouTube, Reddit, LinkedIn) to fold that section; the count next to it shows how many of its switches are on. On YouTube, related switches also share an all on/off switch (Shorts, Home page, Video page). It shows a short bar in the middle when only some are on, and clicking it then turns them all on. It follows light/dark mode.
 
 **Known quirk:** if a YouTube search returns only Shorts, the results look empty and YouTube keeps loading more in the background.
 
@@ -104,6 +104,7 @@ lib/pause.ts                when to pause, and which sign-in pages to skip
 lib/visits.ts               how long a visit lasts (15 minutes)
 entrypoints/pause/          the pause page and its 5-second wait
 entrypoints/                content scripts, Shorts blocked page, popup, background script (stub)
+lib/theme.css               colors for the popup and pages, light and dark
 lib/                        settings storage and the code every site shares
 assets/icon.svg             icon source; PNGs in public/icon/ are exported from it
 ```
@@ -112,7 +113,11 @@ assets/icon.svg             icon source; PNGs in public/icon/ are exported from 
 
 ## Icon
 
-A #DEFEED (pale mint) rounded square with three feed lines that fade away.
+An abstract D with its middle slice missing: a feed with something taken out. #DEFEED (pale mint) on near-black.
+
+## Colors
+
+Neutral greys that follow the browser's light or dark mode, set in `lib/theme.css`. #DEFEED is a rare highlight, used only for the icon, the master switch and the countdown on the pause page.
 
 ## Credits and license
 

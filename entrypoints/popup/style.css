@@ -1,81 +1,78 @@
+@import '../../lib/theme.css';
+
 :root {
-  --bg: #defeed;
-  --fg: #0f3d3a;
-  --muted: #3f6b67;
-  --line: #b5e6da;
-  --track-off: #5f8f88;
-  --track-on: #0f3d3a;
-  --thumb: #ffffff;
-  --focus: #0f3d3a;
-  color-scheme: light dark;
+  --row: 32px;
+  --side: 16px;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Bigger targets for fingers (Firefox for Android) */
+@media (pointer: coarse) {
   :root {
-    --bg: #0f1f1e;
-    --fg: #defeed;
-    --muted: #9fc7c0;
-    --line: #234240;
-    --track-off: #5f8580;
-    --track-on: #defeed;
-    --thumb: #0f1f1e;
-    --focus: #defeed;
+    --row: 44px;
   }
 }
 
 body {
   margin: 0;
-  width: 100%;
-  min-width: 280px;
+  min-width: 320px;
   max-width: 480px;
-  font: 14px/1.4 system-ui, sans-serif;
+  font: 14px/1.35 system-ui, sans-serif;
   background: var(--bg);
   color: var(--fg);
 }
 
 header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
+  gap: 10px;
+  padding: 12px var(--side);
   border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+header img {
+  display: block;
 }
 
 h1 {
   flex: 1;
   margin: 0;
   font-size: 16px;
-}
-
-main {
-  padding: 4px 16px 12px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 fieldset {
+  min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-fieldset:disabled .row {
+main > fieldset {
+  padding: 12px var(--side);
+}
+
+main > fieldset + fieldset {
+  border-top: 1px solid var(--line);
+}
+
+fieldset:disabled :is(.row, summary) {
   opacity: 0.45;
 }
 
-.heading {
-  padding: 12px 0 4px;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-}
-
-summary.heading {
+/* Section heading: name, how many switches are on, chevron */
+summary {
   display: flex;
-  min-height: 40px;
-  padding: 0;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   list-style: none;
   cursor: pointer;
 }
@@ -84,38 +81,34 @@ summary::-webkit-details-marker {
   display: none;
 }
 
+summary .count {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
 /* Chevron: points down when open, right when folded */
 summary::after {
   content: '';
-  width: 6px;
-  height: 6px;
-  margin-right: 14px;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 0 6px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
   transform: rotate(-45deg);
+  transition: transform 0.15s;
 }
 
 [open] > summary::after {
-  transform: rotate(45deg);
+  transform: translateY(-2px) rotate(45deg);
 }
 
-summary:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.group {
-  margin: 4px 0 8px;
-}
-
-.group > .row:first-child {
-  font-weight: 600;
-}
-
-.group > .row:not(:first-child) {
-  margin-left: 6px;
-  padding-left: 12px;
-  border-left: 2px solid var(--line);
+details[open] {
+  padding-bottom: 12px;
 }
 
 .row {
@@ -123,7 +116,7 @@ summary:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 40px;
+  min-height: var(--row);
   cursor: pointer;
 }
 
@@ -131,15 +124,30 @@ fieldset:disabled .row {
   cursor: default;
 }
 
+/* Group: a shared switch, with its own switches indented below */
+.group {
+  margin-bottom: 8px;
+}
+
+.group > .row:first-child {
+  font-weight: 600;
+}
+
+.group > .row:not(:first-child) {
+  padding-left: 16px;
+}
+
 /* Switch: a styled native checkbox */
 .switch {
+  --track: var(--fg);
+  --thumb: var(--bg);
   appearance: none;
   flex: none;
   position: relative;
-  width: 36px;
-  height: 20px;
+  width: 32px;
+  height: 18px;
   margin: 0;
-  border-radius: 999px;
+  border-radius: 9px;
   background: var(--track-off);
   cursor: inherit;
   transition: background-color 0.15s;
@@ -150,35 +158,31 @@ fieldset:disabled .row {
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
   background: var(--thumb);
   transition: transform 0.15s;
 }
 
-.switch:checked {
-  background: var(--track-on);
+.switch:is(:checked, :indeterminate) {
+  background: var(--track);
 }
 
 .switch:checked::before {
-  transform: translateX(16px);
-}
-
-.switch:indeterminate {
-  background: var(--track-on);
+  transform: translateX(14px);
 }
 
 /* Some on, some off: a short bar in the middle */
 .switch:indeterminate::before {
-  top: 8px;
+  top: 7px;
   height: 4px;
   border-radius: 2px;
-  transform: translateX(8px);
+  transform: translateX(7px);
 }
 
-.switch:focus-visible {
-  outline: 2px solid var(--focus);
+:is(.switch, summary):focus-visible {
+  outline: 2px solid var(--fg);
   outline-offset: 2px;
 }
 
@@ -187,9 +191,38 @@ fieldset:disabled .row {
   cursor: pointer;
 }
 
+/* The one place the popup uses the accent, besides the icon */
+.master .switch {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+}
+
+.master .switch::before {
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+}
+
+.master .switch:checked {
+  --thumb: var(--accent);
+}
+
+.master .switch:checked::before {
+  transform: translateX(18px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .master .switch:checked {
+    --track: var(--accent);
+    --thumb: var(--bg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .switch,
-  .switch::before {
+  .switch::before,
+  summary::after {
     transition: none;
   }
 }
