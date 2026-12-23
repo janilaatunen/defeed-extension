@@ -62,7 +62,7 @@ The popup has a separate switch for every feature on every site, one pause switc
 |---|---|
 | Firefox desktop | Main target |
 | Zen | Same build as Firefox (Zen is Firefox underneath) |
-| Firefox for Android | Same build; needs signing first (see [Signing](#signing)) |
+| Firefox for Android | Same build; install from AMO once published (see [Publishing](#publishing)) |
 | Chrome / Chromium | Separate build from the same code |
 
 ## Cheat sheet
@@ -76,21 +76,21 @@ npm run compile        # type check only
 npm run build:firefox  # build → .output/firefox-mv3
 npm run build          # build → .output/chrome-mv3
 npm run zip:firefox    # build + zip the extension and its source, no upload
-npm run sign:firefox   # build + sign through AMO → signed .xpi in .output (see Signing)
+npm run publish:firefox  # build + publish on AMO, publicly (see Publishing)
 ```
 
 **Load a build by hand.**
 - **Firefox:** `about:debugging` → This Firefox → Load Temporary Add-on → `.output/firefox-mv3/manifest.json`. It's removed when Firefox restarts. If a site isn't affected at all, check `about:addons` → Defeed → Permissions: Firefox lets you allow or block each site, and may not allow sites added by an update until you turn them on.
 - **Chrome:** `chrome://extensions` → Developer mode → Load unpacked → `.output/chrome-mv3`.
 
-## Signing
+## Publishing
 
-Firefox only keeps an extension installed for good if Mozilla has signed it. Signing happens through **AMO** (addons.mozilla.org, Mozilla's add-on site). An **unlisted** upload is signed without getting a public page. Zen is Firefox underneath, so the same file should work there.
+Defeed is distributed through **AMO** (addons.mozilla.org, Mozilla's add-on site) as a **listed** add-on: it has a public page that anyone can find and install from. Mozilla signs it, Firefox updates it by itself, and Firefox Sync can install it on your other computers.
 
-**Status:** the command is set up, but no version has been signed yet.
+**Status:** the command is set up, but nothing has been published yet.
 
 **Once: create the keys**
-1. Sign in at [addons.mozilla.org](https://addons.mozilla.org) with a Mozilla account.
+1. Sign in at [addons.mozilla.org](https://addons.mozilla.org) with a Mozilla account. Developers must turn on two-step authentication. Your display name there is public.
 2. Open [Manage API Keys](https://addons.mozilla.org/en-US/developers/addon/api/key/) and generate credentials. You get a **JWT issuer** (the key) and a **JWT secret**. Save both in your password manager.
 3. Create a file called `.env` in the repo root with these two lines. Git ignores it; never commit it.
 
@@ -99,24 +99,19 @@ Firefox only keeps an extension installed for good if Mozilla has signed it. Sig
    WEB_EXT_API_SECRET=<JWT secret>
    ```
 
-**Every time: sign a version**
-1. Raise the version, except for the very first upload: `npm version patch --no-git-tag-version`. AMO refuses a version number it has already seen, even if that version was deleted, and Firefox uses the number to tell which build is newer.
+**Every time: publish a version**
+1. Raise the version, except for the very first upload: `npm version patch --no-git-tag-version`. AMO refuses a version number it has already seen, even if that version was deleted, and Firefox uses the number to find updates.
 2. Run the checks from [Short version](#short-version).
-3. Run `npm run sign:firefox`. It builds, uploads the build and its source code (Mozilla requires the source because the build is bundled), waits, and saves the signed `.xpi` file in `.output/`. If it times out waiting for approval, it prints the page where you can download the file later. Don't raise the version for that.
+3. Run `npm run publish:firefox`. It builds and uploads the extension, its source code (Mozilla requires it because the build is bundled) and the listing text from `amo-metadata.json`. It doesn't wait for approval; it prints a link where you can follow it.
 4. Commit the new version number.
 
-**Install the signed file**
-- **Firefox and Zen:** open `about:addons`, click the cog, choose **Install Add-on From File**, pick the `.xpi`, and click Add.
-- **Firefox for Android:**
-  1. Copy the `.xpi` to the phone.
-  2. Open Settings → About Firefox and tap the Firefox logo five times. This unlocks a hidden menu item.
-  3. Go back to Settings, choose **Install Extension from File**, pick the `.xpi`, and click Add.
-
-**Updates are manual.** Signed unlisted builds don't update by themselves here, so install each new `.xpi` over the old one. Automatic updates would need a hosted update file (`update_url`).
+**Install it**
+- **Firefox and Zen:** open Defeed's AMO page and click the install button. For your other computers, sign in to the same Mozilla account and turn on **Add-ons** in the browser's Sync settings.
+- **Firefox for Android:** install it from the AMO page on the phone. Firefox Sync doesn't carry add-ons or their settings between desktop and Android, so set the switches there separately.
 
 **Rebuild from source (for Mozilla reviewers):** run `npm ci && npm run build:firefox` (tested with Node 22). The result is in `.output/firefox-mv3`.
 
-**Docs used:** [`web-ext sign`](https://extensionworkshop.com/documentation/develop/web-ext-command-reference), [API keys](https://mozilla.github.io/addons-server/topics/api/auth.html), [source code submission](https://extensionworkshop.com/documentation/publish/source-code-submission/), [version numbers](https://blog.mozilla.org/addons/2016/03/09/amo-updates-on-version-number-re-use/), [installing the file](https://extensionworkshop.com/documentation/publish/install-self-distributed/), [updates](https://extensionworkshop.com/documentation/manage/updating-your-extension/), [WXT publishing](https://wxt.dev/guide/essentials/publishing).
+**Docs used:** [`web-ext sign`](https://extensionworkshop.com/documentation/develop/web-ext-command-reference), [API keys](https://mozilla.github.io/addons-server/topics/api/auth.html), [two-step authentication](https://blog.mozilla.org/addons/2021/03/11/two-factor-authentication-required-for-extension-developers), [listing categories](https://mozilla.github.io/addons-server/topics/api/categories.html) and [licenses](https://mozilla.github.io/addons-server/topics/api/licenses.html), [source code submission](https://extensionworkshop.com/documentation/publish/source-code-submission/), [version numbers](https://blog.mozilla.org/addons/2016/03/09/amo-updates-on-version-number-re-use/), [updates](https://extensionworkshop.com/documentation/manage/updating-your-extension/), [what Sync covers](https://support.mozilla.org/en-US/kb/how-do-i-choose-what-information-sync-firefox), [which add-ons Sync accepts](https://wiki.mozilla.org/Services/Sync/Addon_Sync), [settings sync on Android](https://extensionworkshop.com/documentation/develop/differences-between-desktop-and-android-extensions/).
 
 ## How it works
 
