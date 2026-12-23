@@ -61,13 +61,61 @@ fieldset:disabled .row {
   opacity: 0.45;
 }
 
-legend {
+.heading {
   padding: 12px 0 4px;
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--muted);
+}
+
+summary.heading {
+  display: flex;
+  min-height: 40px;
+  padding: 0;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron: points down when open, right when folded */
+summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-right: 14px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+
+[open] > summary::after {
+  transform: rotate(45deg);
+}
+
+summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.group {
+  margin: 4px 0 8px;
+}
+
+.group > .row:first-child {
+  font-weight: 600;
+}
+
+.group > .row:not(:first-child) {
+  margin-left: 6px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
 }
 
 .row {
@@ -84,7 +132,7 @@ fieldset:disabled .row {
 }
 
 /* Switch: a styled native checkbox */
-input[role='switch'] {
+.switch {
   appearance: none;
   flex: none;
   position: relative;
@@ -97,7 +145,7 @@ input[role='switch'] {
   transition: background-color 0.15s;
 }
 
-input[role='switch']::before {
+.switch::before {
   content: '';
   position: absolute;
   top: 2px;
@@ -109,27 +157,39 @@ input[role='switch']::before {
   transition: transform 0.15s;
 }
 
-input[role='switch']:checked {
+.switch:checked {
   background: var(--track-on);
 }
 
-input[role='switch']:checked::before {
+.switch:checked::before {
   transform: translateX(16px);
 }
 
-input[role='switch']:focus-visible {
+.switch:indeterminate {
+  background: var(--track-on);
+}
+
+/* Some on, some off: a short bar in the middle */
+.switch:indeterminate::before {
+  top: 8px;
+  height: 4px;
+  border-radius: 2px;
+  transform: translateX(8px);
+}
+
+.switch:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-.switch {
+.master {
   display: flex;
   cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  input[role='switch'],
-  input[role='switch']::before {
+  .switch,
+  .switch::before {
     transition: none;
   }
 }

@@ -44,9 +44,9 @@ export async function setPause(pause: boolean): Promise<void> {
   await item.setValue({ ...settings, pause });
 }
 
-export async function setFeature(siteId: string, featureId: string, on: boolean): Promise<void> {
+export async function setFeatures(siteId: string, changes: Record<string, boolean>): Promise<void> {
   const settings = await getSettings();
-  settings.sites[siteId] = { ...settings.sites[siteId], [featureId]: on };
+  settings.sites[siteId] = { ...settings.sites[siteId], ...changes };
   await item.setValue(settings);
 }
 

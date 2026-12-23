@@ -6,7 +6,7 @@ import {
   isFeatureOn,
   resolveSettings,
   setEnabled,
-  setFeature,
+  setFeatures,
   setPause,
   watchSettings,
 } from './settings';
@@ -63,14 +63,20 @@ describe('settings storage', () => {
   });
 
   it('round-trips a feature toggle', async () => {
-    await setFeature('youtube', 'comments', false);
+    await setFeatures('youtube', { comments: false });
     const settings = await getSettings();
     expect(settings.sites.youtube?.comments).toBe(false);
     expect(settings.sites.youtube?.shorts).toBe(true);
   });
 
+  it('changes several features at once and leaves the rest', async () => {
+    await setFeatures('youtube', { shorts: false, shortsLinks: false });
+    const { youtube } = (await getSettings()).sites;
+    expect(youtube).toMatchObject({ shorts: false, shortsLinks: false, comments: true });
+  });
+
   it('round-trips the master switch without touching features', async () => {
-    await setFeature('youtube', 'sidebar', false);
+    await setFeatures('youtube', { sidebar: false });
     await setEnabled(false);
     const settings = await getSettings();
     expect(settings.enabled).toBe(false);
@@ -86,7 +92,7 @@ describe('settings storage', () => {
   it('notifies watchers with resolved settings', async () => {
     const seen: boolean[] = [];
     const unwatch = watchSettings((s) => seen.push(s.sites.youtube?.autoplay ?? true));
-    await setFeature('youtube', 'autoplay', false);
+    await setFeatures('youtube', { autoplay: false });
     unwatch();
     expect(seen).toEqual([false]);
   });

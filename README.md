@@ -36,7 +36,7 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 | Hide comments | Test page |
 | Hide ads on the page: feed, search, next to the player, merch. Not video ads inside the player | Test page (YouTube showed no ads when tested live) |
 
-**Home page with videos only:** turn "Hide home feed" off and leave the other home switches on. While "Hide home feed" is on, the whole page is hidden and those switches make no difference there.
+**Home page with videos only:** under Home page, turn "Hide the whole feed" off and leave the other switches on. While it's on, the whole page is hidden and those switches make no difference there.
 
 | Reddit (new design only, not old.reddit.com) | Checked |
 |---|---|
@@ -52,7 +52,7 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 | Hide notification badges: red counts in the top bar and the "(3)" in the tab title | Test page |
 | Hide ads and promoted posts. Posts in the feed only if LinkedIn is in English. Promoted job listings stay | Test page |
 
-The popup has a separate switch for every feature on every site, one pause switch for all sites, and a master on/off. It follows light/dark mode.
+The popup has a separate switch for every feature on every site, one pause switch for all sites, and a master on/off. Click a site's name to fold it. On YouTube, related switches also share an all on/off switch (Shorts, Home page, Video page). It shows a short bar in the middle when only some are on, and clicking it then turns them all on. It follows light/dark mode.
 
 **Known quirk:** if a YouTube search returns only Shorts, the results look empty and YouTube keeps loading more in the background.
 
@@ -94,7 +94,7 @@ npm run zip:firefox    # zip to upload to AMO for signing
 ## Where things are
 
 ```
-sites/<site>/features.ts    feature list: id, label, default
+sites/<site>/features.ts    feature list: id, label, default, popup group
 sites/<site>/<site>.css     the hiding rules (selectors)
 sites/youtube/shorts.ts     which URLs count as Shorts
 sites/reddit/pages.ts       which URLs are feeds or posts
