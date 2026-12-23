@@ -2,28 +2,45 @@
 
 # Defeed
 
-My own browser extension that hides the distracting parts of websites: Shorts, home feeds, comments, autoplay, recommended videos. It replaces Unhook. YouTube first, Reddit and other sites later.
+My own browser extension that hides the distracting parts of websites: Shorts, home feeds, comments, autoplay, recommended videos. It replaces Unhook, and covers YouTube, Reddit and LinkedIn.
 
 ## Short version
 
-- **Status:** pre-alpha. YouTube hiding is built but not yet tested on the live site. Everything is on by default; change it from the toolbar popup.
+- **Status:** pre-alpha. YouTube is partly tested on the live site; Reddit and LinkedIn are not tested live yet. Everything is on by default; change it from the toolbar popup.
 - **Try it:** `npm install && npm run dev:firefox` opens Firefox with the extension loaded.
 - **Before committing:** `npm run compile && npm test && npm run build && npm run build:firefox`
-- **Fix a broken rule:** edit `sites/youtube/youtube.css`.
+- **Fix a broken rule:** edit `sites/<site>/<site>.css`, for example `sites/youtube/youtube.css`.
 
 ## What works
 
-| Feature (YouTube) | State |
-|---|---|
-| Hide Shorts everywhere: shelves, tiles, nav, channel tab, filter chips | Built, untested live |
-| Hide home feed | Built, untested live |
-| Hide comments | Built, untested live |
-| Autoplay off: switches YouTube's toggle off once, hides end screen and end cards | Built, untested live |
-| Hide related videos next to the player (playlist and live chat stay) | Built, untested live |
-| Block Shorts links (direct load, link click, in-app navigation, channel Shorts tabs) → "Shorts blocked" page | Built, untested live |
-| Popup: a switch per feature + master on/off, follows light/dark mode | Built |
+"Live" means checked on the real site, logged out, on desktop. "Test page" means checked only on a stand-in page.
 
-Each feature works on desktop (`www.youtube.com`) and mobile (`m.youtube.com`).
+| YouTube | Checked |
+|---|---|
+| Hide Shorts everywhere: shelves, tiles, nav, channel tab, filter chips | Live: search, nav, channel tab, chip. Not the home and subscription feeds |
+| Block Shorts links (direct load, link click, in-app navigation, channel Shorts tabs) → "Shorts blocked" page | Live, except direct load (test page) |
+| Autoplay off: switches YouTube's toggle off, hides end screen and end cards | Live: the toggle. Test page: the end screen |
+| Hide related videos next to the player (playlist and live chat stay) | Live |
+| Hide home feed | Test page (needs a login) |
+| Hide comments | Test page |
+
+| Reddit (new design only, not old.reddit.com) | Checked |
+|---|---|
+| Hide Home, Popular, All and News feeds. Subreddits, posts and search stay | Test page |
+| Hide recommendations: right column on those feeds, "Recent posts" everywhere | Test page |
+| Hide more posts under a post | Test page, the least certain rule |
+| Hide promoted posts in feeds and comments | Test page |
+
+| LinkedIn | Checked |
+|---|---|
+| Hide home feed ("For you" and "Network" tabs). "Start a post" stays | Test page |
+| Hide news and suggestions: the right column on the home page | Test page |
+| Hide notification badges: red counts in the top bar and the "(3)" in the tab title | Test page |
+| Hide promoted posts and ads. Posts in the feed only if LinkedIn is in English | Test page |
+
+The popup has a switch per feature and a master on/off, and follows light/dark mode.
+
+**Known quirk:** if a YouTube search returns only Shorts, the results look empty and YouTube keeps loading more in the background.
 
 ## Browsers
 
@@ -56,23 +73,25 @@ npm run zip:firefox    # zip to upload to AMO for signing
 ## How it works
 
 - **Hiding:** for each feature that's on, the extension puts an attribute on the page's `<html>` element (for example `data-defeed-comments`). The site's CSS file hides elements only while that attribute is there. CSS applies instantly and keeps working as YouTube redraws the page.
-- **What CSS can't do:** a small script handles three things. It finds the desktop "Shorts" filter chip by its text, clicks the autoplay toggle off, and sends any Shorts URL to the extension's "Shorts blocked" page (`entrypoints/blocked/`). This is the **content script**, code the extension runs inside the YouTube page: `entrypoints/youtube.content.ts`.
+- **What CSS can't do:** each site has a small **content script**, code the extension runs inside that site's pages: `entrypoints/<site>.content.ts`. It handles things like recognising a page by its address, finding a "Shorts" chip or "Promoted" label by its text, clicking autoplay off, and sending Shorts links to the "Shorts blocked" page (`entrypoints/blocked/`).
 - **Settings:** one object holds a master on/off switch plus on/off per feature. It's saved to `storage.sync`, the browser's synced extension storage. A feature added in a later version starts at its default.
 - **Stack:** [WXT](https://wxt.dev), a framework that builds one codebase for Firefox and Chrome, with TypeScript. **MV3** (Manifest V3) is the current extension format both browsers use.
 
 ## Where things are
 
 ```
-sites/youtube/features.ts   feature list: id, label, default
-sites/youtube/youtube.css   the hiding rules (selectors)
+sites/<site>/features.ts    feature list: id, label, default
+sites/<site>/<site>.css     the hiding rules (selectors)
 sites/youtube/shorts.ts     which URLs count as Shorts
+sites/reddit/pages.ts       which URLs are feeds or posts
+sites/linkedin/rules.ts     which URLs are feeds, what counts as a badge or "Promoted"
 sites/index.ts              list of all sites
-entrypoints/                content script, Shorts blocked page, popup, background script (stub)
-lib/                        settings storage and attribute logic
+entrypoints/                content scripts, Shorts blocked page, popup, background script (stub)
+lib/                        settings storage and the code every site shares
 assets/icon.svg             icon source; PNGs in public/icon/ are exported from it
 ```
 
-**Add a site:** create `sites/<site>/` with `features.ts` and `<site>.css`, add it to `sites/index.ts`, then add an `entrypoints/<site>.content.ts` that matches the site's URLs.
+**Add a site:** create `sites/<site>/` with `features.ts` and `<site>.css`, add it to `sites/index.ts`, then add an `entrypoints/<site>.content.ts` that matches the site's URLs and calls `runSite`. The popup picks it up by itself.
 
 ## Icon
 
@@ -80,6 +99,7 @@ A #DEFEED (pale mint) rounded square with three feed lines that fade away.
 
 ## Credits and license
 
-MIT, see [LICENSE](LICENSE). The selectors were written with these as reference, to keep up with YouTube's markup:
-- [ublock-hide-yt-shorts](https://github.com/gijsdev/ublock-hide-yt-shorts), MIT.
-- [Remove YouTube Suggestions](https://github.com/lawrencehook/remove-youtube-suggestions), MPL-2.0. Used as a reference only, no code copied.
+MIT, see [LICENSE](LICENSE). The selectors were written with these as reference only, no code copied:
+- **YouTube:** [ublock-hide-yt-shorts](https://github.com/gijsdev/ublock-hide-yt-shorts), [Remove YouTube Suggestions](https://github.com/lawrencehook/remove-youtube-suggestions).
+- **Reddit and LinkedIn:** [News Feed Eradicator lists](https://github.com/jordwest/news-feed-eradicator-lists), [EasyList](https://github.com/easylist/easylist), [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets), [AdGuard Base](https://github.com/AdguardTeam/FiltersRegistry).
+- **LinkedIn badges:** [LinkedOut](https://github.com/jackieoliver/linkedout).

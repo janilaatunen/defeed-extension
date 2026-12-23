@@ -1,0 +1,55 @@
+/*
+ * Each block applies when its feature attribute is on <html>. The content script
+ * (entrypoints/linkedin.content.ts) also marks <html> with data-defeed-feed-page, count badges with
+ * data-defeed-badge and promoted posts with data-defeed-promoted-post.
+ * LinkedIn's class names are hashed, so rules use ids, componentkey and data attributes.
+ * Reference for current markup: jordwest/news-feed-eradicator-lists, EasyList, AdGuard Base,
+ * jackieoliver/linkedout.
+ */
+
+/* homeFeed: the post list on the "For you" and "Network" tabs; "Start a post" stays */
+html[data-defeed-home-feed][data-defeed-feed-page] :is(
+  [componentkey^="container-update-list_mainFeed"],
+  [componentkey^="container-update-list_NetworkFeedListCollection"],
+  main .scaffold-finite-scroll
+) {
+  display: none !important;
+}
+
+/* suggestions: LinkedIn News anywhere, and the whole right column on the feed page */
+html[data-defeed-suggestions] :is(#feed-news-module, div:has(> div > [data-view-name="news-module"])),
+html[data-defeed-suggestions][data-defeed-feed-page] :is(
+  main#workspace > div > div > aside:nth-child(3),
+  .scaffold-layout__aside
+) {
+  display: none !important;
+}
+
+/* badges: unread counts in the top navigation */
+html[data-defeed-badges] :is([data-defeed-badge], .notification-badge) {
+  display: none !important;
+}
+
+/* promoted: ad slots */
+html[data-defeed-promoted] :is(
+  [componentkey*="urn:li:sponsoredContentV2"],
+  [data-sponsored-tracking-url],
+  [data-is-sponsored="true"],
+  article[data-is-sponsored],
+  iframe[componentkey$="_ad"],
+  iframe[title="advertisement" i],
+  .ad-banner-container
+) {
+  display: none !important;
+}
+
+/* promoted: posts in the feed. Collapsed instead of display: none, which can stall infinite scroll. */
+html[data-defeed-promoted] [data-defeed-promoted-post] {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+}

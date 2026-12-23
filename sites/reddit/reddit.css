@@ -1,0 +1,34 @@
+/*
+ * Each block applies when its feature attribute is on <html>. The content script
+ * (entrypoints/reddit.content.ts) also marks <html> with data-defeed-feed-page or data-defeed-post-page.
+ * New Reddit only (www.reddit.com), same markup on desktop and mobile web.
+ * Reference for current markup: jordwest/news-feed-eradicator-lists, EasyList, uBlockOrigin/uAssets.
+ */
+
+/* homeFeed: the post list and trending carousel on Home, Popular, All and News */
+html[data-defeed-home-feed][data-defeed-feed-page] :is(shreddit-feed, shreddit-gallery-carousel) {
+  display: none !important;
+}
+
+/* recommendations: the whole right column on feed pages, "Recent posts" everywhere.
+   Subreddit rules and info stay. */
+html[data-defeed-recommendations][data-defeed-feed-page] #right-sidebar-contents,
+html[data-defeed-recommendations] recent-posts {
+  display: none !important;
+}
+
+/* morePosts: a post list on a post's own page */
+html[data-defeed-more-posts][data-defeed-post-page] shreddit-feed {
+  display: none !important;
+}
+
+/* promoted: ads in feeds and comment threads */
+html[data-defeed-promoted] :is(
+  shreddit-ad-post,
+  shreddit-comments-page-ad,
+  shreddit-comment-tree-ad,
+  [data-faceplate-tracking-context*='"promoted":true'],
+  .promotedlink
+) {
+  display: none !important;
+}

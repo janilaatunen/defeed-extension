@@ -10,20 +10,21 @@ Run after every change:
 npm run compile && npm test && npm run build && npm run build:firefox
 ```
 
-If youtube.com is unreachable (cloud sandbox network policy), test by loading `.output/chrome-mv3` in Playwright Chromium and serving stub markup via `context.route()`; report live YouTube as unverified.
+Test site rules by loading `.output/chrome-mv3` in Playwright Chromium. If a site is unreachable or needs a login, serve stub markup via `context.route()` and report the live site as unverified.
 
 ## Sites and features
 
 - Put each site in `sites/<site>/` (`features.ts` + `<site>.css`) and register it in `sites/index.ts`.
 - Put hiding rules in the site's CSS file. Use JS in `entrypoints/<site>.content.ts` only for what CSS cannot do (matching text, clicking).
 - Key every rule off `html[data-defeed-<kebab-feature-id>]`; `lib/apply.ts` sets the attributes.
+- Start every content script with `runSite()` (`lib/run.ts`); it owns settings, attributes and the page observer.
 - Never rename a feature `id`; it is the stored settings key (`lib/settings.ts`).
 - Prefer custom element tag names (`ytd-*`, `ytm-*`) over class names.
 - Cover desktop (`www.youtube.com`) and mobile (`m.youtube.com`) for every YouTube feature.
 
 ## Licensing
 
-- Never copy code from MPL/GPL projects (e.g. lawrencehook/remove-youtube-suggestions); use them as reference only.
+- Never copy code from MPL, GPL, AGPL or unlicensed projects; use them as reference only.
 - Credit selector sources in the header comment of the site CSS file.
 
 ## Fixed values
