@@ -13,12 +13,12 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 
 ## What works
 
-"Live" means checked on the real site, logged out, on desktop. "Test page" means checked only on a stand-in page.
+"Live" means checked on the real site, logged out, on desktop. "Test page" means checked only on a stand-in page. Live checks were done in Chromium. In Firefox (desktop), the main features were checked on test pages only.
 
 **Pause before opening** (one switch for all sites): opening a site first shows "Open Reddit?" with **Never mind** (works right away) and **Continue** (unlocks after 5 seconds).
 - **How often:** once per visit, per site and device. A visit ends 15 minutes after you last used the site.
-- **When it stays out of the way:** tabs that are already open, and sign-in pages.
-- **Checked:** live on YouTube in Chromium. Test page for Reddit and LinkedIn. Not in Firefox yet.
+- **When it stays out of the way:** tabs that are already open, sign-in pages, and email verification or password reset links.
+- **Checked:** live on YouTube in Chromium. Test pages for all three sites in Firefox and Chromium.
 
 | YouTube | Checked |
 |---|---|
@@ -44,7 +44,7 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 | Hide home feed ("For you" and "Network" tabs). "Start a post" stays | Test page |
 | Hide news and suggestions: the right column on the home page | Test page |
 | Hide notification badges: red counts in the top bar and the "(3)" in the tab title | Test page |
-| Hide ads and promoted posts. Posts in the feed only if LinkedIn is in English | Test page |
+| Hide ads and promoted posts. Posts in the feed only if LinkedIn is in English. Promoted job listings stay | Test page |
 
 The popup has a separate switch for every feature on every site, one pause switch for all sites, and a master on/off. It follows light/dark mode.
 
@@ -73,7 +73,7 @@ npm run zip:firefox    # zip to upload to AMO for signing
 ```
 
 **Load a build by hand.**
-- **Firefox:** `about:debugging` → This Firefox → Load Temporary Add-on → `.output/firefox-mv3/manifest.json`. It's removed when Firefox restarts.
+- **Firefox:** `about:debugging` → This Firefox → Load Temporary Add-on → `.output/firefox-mv3/manifest.json`. It's removed when Firefox restarts. If a site isn't affected at all, check `about:addons` → Defeed → Permissions: Firefox lets you allow or block each site, and may not allow sites added by an update until you turn them on.
 - **Chrome:** `chrome://extensions` → Developer mode → Load unpacked → `.output/chrome-mv3`.
 
 **Signing:** Firefox only keeps an extension installed for good if Mozilla has signed it. Signing happens through **AMO** (addons.mozilla.org, Mozilla's add-on site). An "unlisted" upload is signed without getting a public page. Not set up yet.

@@ -25,7 +25,7 @@ describe('visits', () => {
 });
 
 describe('isSignInPath', () => {
-  it.each(['/login', '/login/', '/oauth/v2/authorization', '/checkpoint/challenge', '/uas/login'])('matches %s', (path) =>
+  it.each(['/login', '/login/', '/oauth/v2/authorization', '/checkpoint/challenge', '/uas/login', '/verification/abc'])('matches %s', (path) =>
     expect(isSignInPath(path)).toBe(true),
   );
   it.each(['/', '/feed/', '/watch', '/r/login/', '/loginhelp'])('ignores %s', (path) =>

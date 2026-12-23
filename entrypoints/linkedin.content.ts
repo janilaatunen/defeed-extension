@@ -7,12 +7,13 @@ import { isBadgeText, isFeedPath, isPromotedLabel, stripTitleCount } from '@/sit
 const NAV_LINKS = ['/notifications', '/mynetwork', '/messaging']
   .map((path) => `:is(header, nav) a[href*="${path}"]`)
   .join(', ');
-const POSTS = ':is([role="listitem"][componentkey], .feed-shared-update-v2):not([data-defeed-promoted-post])';
+const POSTS = ':is([role="listitem"][componentkey], .feed-shared-update-v2)';
 
+// The site reuses elements for new content, so marks are re-checked every time.
 function markBadges() {
   for (const link of document.querySelectorAll(NAV_LINKS)) {
-    for (const span of link.querySelectorAll('span:not([data-defeed-badge])')) {
-      if (!span.childElementCount && isBadgeText(span.textContent ?? '')) span.setAttribute('data-defeed-badge', '');
+    for (const span of link.querySelectorAll('span')) {
+      span.toggleAttribute('data-defeed-badge', !span.childElementCount && isBadgeText(span.textContent ?? ''));
     }
   }
   const title = stripTitleCount(document.title);
@@ -21,10 +22,9 @@ function markBadges() {
 
 function markPromotedPosts() {
   for (const post of document.querySelectorAll(POSTS)) {
-    const labels = post.querySelectorAll('p, span');
-    if ([...labels].some((el) => !el.childElementCount && isPromotedLabel(el.textContent ?? ''))) {
-      post.setAttribute('data-defeed-promoted-post', '');
-    }
+    const labels = [...post.querySelectorAll('p, span')];
+    const promoted = labels.some((el) => !el.childElementCount && isPromotedLabel(el.textContent ?? ''));
+    post.toggleAttribute('data-defeed-promoted-post', promoted);
   }
 }
 
@@ -33,9 +33,11 @@ export default defineContentScript({
   runAt: 'document_start',
   async main() {
     await runSite(linkedin, (isOn) => {
-      document.documentElement.toggleAttribute('data-defeed-feed-page', isFeedPath(location.pathname));
+      const onFeed = isFeedPath(location.pathname);
+      document.documentElement.toggleAttribute('data-defeed-feed-page', onFeed);
       if (isOn('badges')) markBadges();
-      if (isOn('promoted')) markPromotedPosts();
+      // Feed only: job listings are labelled "Promoted" too and should stay.
+      if (onFeed && isOn('promoted')) markPromotedPosts();
     });
     await pauseBeforeOpening(linkedin);
   },

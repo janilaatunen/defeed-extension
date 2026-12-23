@@ -2,9 +2,11 @@ import { defineConfig } from 'wxt';
 
 export default defineConfig({
   manifestVersion: 3,
-  manifest: {
+  manifest: ({ browser }) => ({
     name: 'Defeed',
     permissions: ['storage'],
+    // Without this Chrome refuses to open the pause and blocked pages in incognito. Firefox has no such key.
+    ...(browser === 'chrome' && { incognito: 'split' as const }),
     // Extension pages must be reachable from a site for its content script to navigate to them.
     web_accessible_resources: [
       {
@@ -31,5 +33,5 @@ export default defineConfig({
         strict_min_version: '128.0',
       },
     },
-  },
+  }),
 });

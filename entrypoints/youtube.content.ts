@@ -12,10 +12,9 @@ let autoplayDone = false;
 let autoplayTimer: ReturnType<typeof setTimeout> | undefined;
 
 function markShortsChips() {
-  for (const chip of document.querySelectorAll(
-    ':is(yt-chip-cloud-chip-renderer, chip-view-model):not([data-defeed-short-chip])',
-  )) {
-    if (chip.textContent?.trim().toLowerCase() === 'shorts') chip.setAttribute('data-defeed-short-chip', '');
+  // YouTube reuses chips for new labels, so marks are re-checked every time.
+  for (const chip of document.querySelectorAll('yt-chip-cloud-chip-renderer, chip-view-model')) {
+    chip.toggleAttribute('data-defeed-short-chip', chip.textContent?.trim().toLowerCase() === 'shorts');
   }
 }
 

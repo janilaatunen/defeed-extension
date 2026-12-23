@@ -3,8 +3,9 @@ import { getSettings } from './settings';
 import { isVisiting, markUsed } from './visits';
 
 const MARK_INTERVAL_MS = 60 * 1000;
-// Signing in, here or to another service through this site.
-const SIGN_IN_PATH = /^\/(?:login|signup|uas|checkpoint|oauth|authwall|account|api)(?:\/|$)/;
+// Signing in, here or to another service through this site, and email links that may only work once.
+const SIGN_IN_PATH =
+  /^\/(?:login|signin|signup|verification|resetpassword|psettings|uas|checkpoint|oauth|authwall|account|api)(?:\/|$)/;
 
 export function isSignInPath(pathname: string): boolean {
   return SIGN_IN_PATH.test(pathname);

@@ -20,13 +20,15 @@ export async function runSite(site: Site, sweep: (isOn: IsOn) => void): Promise<
 
   let scheduled = false;
   new MutationObserver(() => {
+    // Hidden tabs get no animation frames, but their title still shows.
+    if (document.hidden) return sweep(isOn);
     if (scheduled) return;
     scheduled = true;
     requestAnimationFrame(() => {
       scheduled = false;
       sweep(isOn);
     });
-  }).observe(document.documentElement, { childList: true, subtree: true });
+  }).observe(document.documentElement, { childList: true, characterData: true, subtree: true });
 
   return isOn;
 }

@@ -44,7 +44,7 @@ html[data-defeed-promoted] :is(
 }
 
 /* promoted: posts in the feed. Collapsed instead of display: none, which can stall infinite scroll. */
-html[data-defeed-promoted] [data-defeed-promoted-post] {
+html[data-defeed-promoted][data-defeed-feed-page] [data-defeed-promoted-post] {
   height: 0 !important;
   min-height: 0 !important;
   margin: 0 !important;
