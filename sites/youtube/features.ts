@@ -10,5 +10,6 @@ export const youtube = {
     { id: 'comments', label: 'Hide comments', default: true },
     { id: 'autoplay', label: 'Disable autoplay', default: true },
     { id: 'sidebar', label: 'Hide related videos', default: true },
+    { id: 'ads', label: 'Hide ads on the page', default: true },
   ],
 } satisfies Site;

@@ -23,20 +23,21 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 | Hide related videos next to the player (playlist and live chat stay) | Live |
 | Hide home feed | Test page (needs a login) |
 | Hide comments | Test page |
+| Hide ads on the page: feed, search, next to the player, merch. Not video ads inside the player | Test page (YouTube showed no ads when tested live) |
 
 | Reddit (new design only, not old.reddit.com) | Checked |
 |---|---|
 | Hide Home, Popular, All and News feeds. Subreddits, posts and search stay | Test page |
 | Hide recommendations: right column on those feeds, "Recent posts" everywhere | Test page |
 | Hide more posts under a post | Test page, the least certain rule |
-| Hide promoted posts in feeds and comments | Test page |
+| Hide ads and promoted posts in feeds and comments | Test page |
 
 | LinkedIn | Checked |
 |---|---|
 | Hide home feed ("For you" and "Network" tabs). "Start a post" stays | Test page |
 | Hide news and suggestions: the right column on the home page | Test page |
 | Hide notification badges: red counts in the top bar and the "(3)" in the tab title | Test page |
-| Hide promoted posts and ads. Posts in the feed only if LinkedIn is in English | Test page |
+| Hide ads and promoted posts. Posts in the feed only if LinkedIn is in English | Test page |
 
 The popup has a switch per feature and a master on/off, and follows light/dark mode.
 
@@ -100,6 +101,6 @@ A #DEFEED (pale mint) rounded square with three feed lines that fade away.
 ## Credits and license
 
 MIT, see [LICENSE](LICENSE). The selectors were written with these as reference only, no code copied:
-- **YouTube:** [ublock-hide-yt-shorts](https://github.com/gijsdev/ublock-hide-yt-shorts), [Remove YouTube Suggestions](https://github.com/lawrencehook/remove-youtube-suggestions).
+- **YouTube:** [ublock-hide-yt-shorts](https://github.com/gijsdev/ublock-hide-yt-shorts), [Remove YouTube Suggestions](https://github.com/lawrencehook/remove-youtube-suggestions), [EasyList](https://github.com/easylist/easylist) (ads).
 - **Reddit and LinkedIn:** [News Feed Eradicator lists](https://github.com/jordwest/news-feed-eradicator-lists), [EasyList](https://github.com/easylist/easylist), [uBlock Origin uAssets](https://github.com/uBlockOrigin/uAssets), [AdGuard Base](https://github.com/AdguardTeam/FiltersRegistry).
 - **LinkedIn badges:** [LinkedOut](https://github.com/jackieoliver/linkedout).

@@ -2,7 +2,7 @@
  * Each block applies when its feature attribute is on <html>
  * (set by entrypoints/youtube.content.ts). Desktop = ytd-*, mobile = ytm-*.
  * Reference for current markup: lawrencehook/remove-youtube-suggestions,
- * gijsdev/ublock-hide-yt-shorts.
+ * gijsdev/ublock-hide-yt-shorts, EasyList (ads).
  */
 
 /* shorts: Shorts shelves, tiles, nav entries, tabs and filter chips */
@@ -59,6 +59,21 @@ html[data-defeed-autoplay] :is(
 html[data-defeed-sidebar] :is(
   ytd-watch-flexy #related,
   ytm-item-section-renderer[section-identifier="related-items"]
+) {
+  display: none !important;
+}
+
+/* ads: ad slots in feeds, search and next to the player, plus merch shelves. Video ads inside the player are not covered. */
+html[data-defeed-ads] :is(
+  #masthead-ad,
+  ytd-ad-slot-renderer,
+  ytd-rich-item-renderer:has(> #content > ytd-ad-slot-renderer),
+  ytd-search-pyv-renderer,
+  ytd-merch-shelf-renderer,
+  ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+  ad-slot-renderer,
+  ytm-rich-item-renderer:has(> ad-slot-renderer),
+  ytm-companion-slot
 ) {
   display: none !important;
 }
