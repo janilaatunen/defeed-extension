@@ -11,6 +11,7 @@
     "build:firefox": "wxt build -b firefox",
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
+    "publish:firefox": "npm run zip:firefox && node --env-file=.env node_modules/web-ext/bin/web-ext.js sign --channel listed --amo-metadata amo-metadata.json --approval-timeout 0 --source-dir .output/firefox-mv3 --artifacts-dir .output --upload-source-code .output/defeed-extension-$npm_package_version-sources.zip",
     "compile": "tsc --noEmit",
     "postinstall": "wxt prepare",
     "test": "vitest run"
@@ -18,6 +19,7 @@
   "devDependencies": {
     "typescript": "^5.9.3",
     "vitest": "^5.0.5",
+    "web-ext": "^10.10.0",
     "wxt": "^0.21.4"
   },
   "license": "MIT"

@@ -1,0 +1,12 @@
+{
+  "summary": {
+    "en-US": "Hides the distracting parts of YouTube, Reddit and LinkedIn: Shorts, feeds, comments, recommendations. Asks you to pause before opening them."
+  },
+  "description": {
+    "en-US": "Defeed hides the parts of YouTube, Reddit and LinkedIn that pull you in: Shorts, home feeds, comments, autoplay, recommendations and ads on the page. It can also ask you to pause before you open one of these sites.\n\nEvery feature has its own switch in the toolbar popup. Defeed collects no data.\n\nThis is an early version. YouTube is the best tested; Reddit and LinkedIn may have gaps."
+  },
+  "categories": ["social-communication"],
+  "version": {
+    "license": "MIT"
+  }
+}
