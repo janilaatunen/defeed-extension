@@ -106,6 +106,13 @@ Defeed is distributed through **AMO** (addons.mozilla.org, Mozilla's add-on site
 3. Run `npm run publish:firefox`. It builds and uploads the extension, its source code (Mozilla requires it because the build is bundled) and the listing text from `amo-metadata.json`. It doesn't wait for approval; it prints a link where you can follow it.
 4. Commit the new version number.
 
+**Once, after the first upload: add the screenshots.** The command doesn't upload them. On the listing's edit page at addons.mozilla.org, add the images from `assets/listing/` in this order. Suggested captions:
+1. `1-pause-page.png`: "Pause before opening a site. Continue unlocks after 5 seconds."
+2. `2-popup-light.png`: "Every feature has its own switch."
+3. `3-popup-dark.png`: "Follows your browser's light or dark mode."
+
+They were captured in Chromium, so the font may differ slightly from Firefox. Retake them when the popup or pause page changes.
+
 **Install it**
 - **Firefox and Zen:** open Defeed's AMO page and click the install button. For your other computers, sign in to the same Mozilla account and turn on **Add-ons** in the browser's Sync settings.
 - **Firefox for Android:** install it from the AMO page on the phone. Firefox Sync doesn't carry add-ons or their settings between desktop and Android, so set the switches there separately.
@@ -143,6 +150,7 @@ entrypoints/                content scripts, Shorts blocked page, popup, backgro
 lib/theme.css               colors for the popup and pages, light and dark
 lib/                        settings storage and the code every site shares
 assets/icon.svg             icon source; PNGs in public/icon/ are exported from it
+assets/listing/             screenshots for the public AMO page; not part of the extension
 ```
 
 **Add a site:** create `sites/<site>/` with `features.ts` and `<site>.css`, add it to `sites/index.ts`, then add an `entrypoints/<site>.content.ts` that matches the site's URLs and calls `runSite` and `pauseBeforeOpening`. Add the URLs to the `pause.html` entry in `wxt.config.ts` too, and check that `lib/pause.ts` skips the site's sign-in pages. The popup picks it up by itself.
