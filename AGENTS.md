@@ -46,7 +46,7 @@ Test site rules by loading `.output/chrome-mv3` in Playwright Chromium. If a sit
 
 ## Fixed values
 
-- Keep `browser_specific_settings.gecko.id` = `defeed@laatunen.fi`; changing it breaks signing and updates.
+- Keep `browser_specific_settings.gecko.id` = `defeed@defeed-extension`; changing it breaks signing and updates.
 - Edit `assets/icon.svg`, then re-export `public/icon/{16,32,48,96,128}.png`; never edit the PNGs directly.
 - Take colors from `lib/theme.css`. Keep UI neutral grey; use #DEFEED only for the icon, master switch and pause countdown.
 - AMO API keys live in `.env` (gitignored).

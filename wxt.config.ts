@@ -25,7 +25,7 @@ export default defineConfig({
     ],
     browser_specific_settings: {
       gecko: {
-        id: 'defeed@laatunen.fi',
+        id: 'defeed@defeed-extension',
         strict_min_version: '128.0',
         data_collection_permissions: { required: ['none'] },
       },
