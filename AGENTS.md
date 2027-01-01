@@ -20,7 +20,8 @@ Test site rules by loading `.output/chrome-mv3` in Playwright Chromium. If a sit
 - Put hiding rules in the site's CSS file. Use JS in `entrypoints/<site>.content.ts` only for what CSS cannot do (matching text, clicking).
 - Key every rule off `html[data-defeed-<kebab-feature-id>]`; `lib/apply.ts` sets the attributes.
 - Start every content script with `runSite()` (`lib/run.ts`); it owns settings, attributes and the page observer.
-- Call `pauseBeforeOpening()` (`lib/pause.ts`) after `runSite()` and list its URLs under `pause.html` in `wxt.config.ts`. Add the site's sign-in paths to `SIGN_IN_PATH` so logins are never interrupted.
+- Call `isPageOpening()` first in `main()`, before any `await`, and pass it to `pauseBeforeOpening()` (`lib/pause.ts`) after `runSite()`. Firefox runs content scripts in already open tabs on install and update; never navigate those away.
+- List the site's URLs under `pause.html` in `wxt.config.ts`. Add the site's sign-in paths to `SIGN_IN_PATH` so logins are never interrupted.
 - Never rename a feature `id`; it is the stored settings key (`lib/settings.ts`).
 - Prefer custom element tag names (`ytd-*`, `ytm-*`, `shreddit-*`) over class names. LinkedIn's class names are hashed; use ids, `componentkey` and `data-*` there.
 - Cover desktop (`www.youtube.com`) and mobile (`m.youtube.com`) for every YouTube feature.
@@ -28,7 +29,7 @@ Test site rules by loading `.output/chrome-mv3` in Playwright Chromium. If a sit
 ## Privacy
 
 - Ask before adding a permission, a new host or any network request. The manifest declares that no data is collected (`data_collection_permissions`), and the README promises it.
-- Keep visit times in `local:` storage; only settings go in `sync:`.
+- Keep visit times in `local:` storage; only settings go in `sync:`. Save nothing about private windows to disk (Mozilla policy); use `session:` through the background script (`lib/visits.ts`).
 
 ## README
 

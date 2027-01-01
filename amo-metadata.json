@@ -7,6 +7,7 @@
   },
   "categories": ["social-communication"],
   "version": {
-    "license": "MIT"
+    "license": "MIT",
+    "approval_notes": "Everything is on by default. Settings are in the toolbar popup.\n\nWithout an account:\n1. Open https://www.youtube.com. The pause page appears; Continue unlocks after 5 seconds. It stays away until the site has been unused for 15 minutes.\n2. Search for something: Shorts are hidden. Open a https://www.youtube.com/shorts/ link: the 'Shorts blocked' page appears.\n3. Open a video: comments, related videos and end screen suggestions are hidden, and autoplay is switched off.\n4. Turn switches off in the popup: those parts come back without a reload.\n\nWith an account: LinkedIn's feed, badges and promoted posts, and YouTube's home feed, need a login.\n\nDefeed makes no network requests and collects no data. Settings are in storage.sync, and visit times in storage.local. In private windows, visit times are kept only in storage.session.\n\nBuild from source: npm ci && npm run build:firefox (Node 22). The result is in .output/firefox-mv3."
   }
 }
