@@ -172,7 +172,26 @@ fieldset:disabled .row {
   transform: translateX(7px);
 }
 
-:is(.switch, summary):focus-visible {
+/* Contact address: there for those who look for it, below everything else */
+footer {
+  padding: 0 var(--side) 12px;
+  font-size: 12px;
+}
+
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--row);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+footer a:is(:hover, :focus-visible) {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+:is(.switch, summary, footer a):focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 2px;
 }
