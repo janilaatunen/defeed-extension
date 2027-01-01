@@ -149,8 +149,8 @@ html[data-defeed-autoplay] .ytp-autonav-endscreen-countdown-overlay {
   display: none !important;
 }
 
-/* endScreen: suggestion grid and cards at the end of a video */
-html[data-defeed-end-screen] :is(.html5-endscreen, .ytp-ce-element) {
+/* endScreen: suggestion grid (also the fullscreen one) and cards at the end of a video */
+html[data-defeed-end-screen] :is(.html5-endscreen, .ytp-fullscreen-grid-stills-container, .ytp-ce-element) {
   display: none !important;
 }
 

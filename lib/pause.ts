@@ -11,11 +11,17 @@ export function isSignInPath(pathname: string): boolean {
   return SIGN_IN_PATH.test(pathname);
 }
 
-// Runs once per page load, so a tab that's already open is never interrupted.
-export async function pauseBeforeOpening(site: Site): Promise<void> {
+// Firefox also runs content scripts in tabs that were open before Defeed was installed or updated.
+// Those pages have loaded already. Call this before anything async, while a new page is still loading.
+export function isPageOpening(): boolean {
+  return document.readyState === 'loading';
+}
+
+// Runs once per page load. A tab that's already open is never interrupted: it could hold unsaved text.
+export async function pauseBeforeOpening(site: Site, opening: boolean): Promise<void> {
   if (isSignInPath(location.pathname)) return;
   const { enabled, pause } = await getSettings();
-  if (enabled && pause && !(await isVisiting(site.id))) {
+  if (opening && enabled && pause && !(await isVisiting(site.id))) {
     const params = new URLSearchParams({ site: site.id, to: location.href });
     location.replace(`${browser.runtime.getURL('/pause.html')}?${params}`);
     return;
@@ -23,7 +29,8 @@ export async function pauseBeforeOpening(site: Site): Promise<void> {
 
   // Keep the visit going while the site is on screen.
   const mark = () => void markUsed(site.id);
-  mark();
+  // An update reaches background tabs too; that isn't using the site.
+  if (opening || !document.hidden) mark();
   setInterval(() => {
     if (!document.hidden) mark();
   }, MARK_INTERVAL_MS);

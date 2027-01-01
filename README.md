@@ -18,15 +18,15 @@ My own browser extension that hides the distracting parts of websites: Shorts, h
 
 **Pause before opening** (one switch for all sites): opening a site first shows "Open Reddit?" with **Never mind** (works right away) and **Continue** (unlocks after 5 seconds with the page in view).
 - **How often:** once per visit, per site and device. A visit ends 15 minutes after you last used the site.
-- **When it stays out of the way:** tabs that are already open, sign-in pages, and email verification or password reset links.
+- **When it stays out of the way:** tabs that are already open (also when Defeed is installed or updated), sign-in pages, and email verification or password reset links.
 - **Checked:** live on YouTube in Chromium. Test pages for all three sites in Firefox and Chromium.
 
 | YouTube | Checked |
 |---|---|
 | Hide Shorts everywhere: shelves, tiles, nav, tabs, filter chips, and any other link to a Short | Live: search (desktop and mobile), nav, channel tab, chip. Test page: tiles in home, subscriptions, history, playlists and notifications (need a login) |
-| Block Shorts links (direct load, link click, in-app navigation, Shorts tabs of channels, hashtags and subscriptions) → "Shorts blocked" page | Live, except direct load (test page) |
+| Block Shorts links (direct load, link click, in-app navigation, Shorts tabs of channels, hashtags and subscriptions) → "Shorts blocked" page | Live, except direct load and in-app navigation without a click (test page) |
 | Autoplay off: switches YouTube's toggle off | Live |
-| Hide end screen suggestions: the grid and cards at the end of a video | Test page |
+| Hide end screen suggestions: the grid (also in fullscreen) and cards at the end of a video | Test page |
 | Hide related videos next to the player (playlist and live chat stay) | Live |
 | Hide home feed: the whole home page | Test page (needs a login) |
 | Hide Playables (games): on home and in the side menu | Test page, built from live markup |
@@ -61,9 +61,9 @@ The popup has a separate switch for every feature on every site, one pause switc
 
 | Browser | How |
 |---|---|
-| Firefox desktop | Main target |
+| Firefox desktop | Main target. Needs Firefox 153 or newer, the current long-term support version (ESR) |
 | Zen | Same build as Firefox (Zen is Firefox underneath) |
-| Firefox for Android | Same build; install from AMO once published (see [Publishing](#publishing)) |
+| Firefox for Android | Same build, not tested on a phone yet. Needs version 153 or newer; install from AMO once published (see [Publishing](#publishing)) |
 | Chrome / Chromium | Separate build from the same code |
 
 ## Cheat sheet
@@ -113,6 +113,8 @@ Defeed is distributed through **AMO** (addons.mozilla.org, Mozilla's add-on site
 
 They were captured in Chromium, so the font may differ slightly from Firefox. Retake them when the popup or pause page changes.
 
+**Every time, after uploading: add a test login for the reviewers.** Mozilla asks for one when a feature needs an account, and LinkedIn does. The command sends the testing steps from `amo-metadata.json`, but this repo is public, so add the login by hand to that version's reviewer notes at addons.mozilla.org. Use a separate test account, never your own.
+
 **Install it**
 - **Firefox and Zen:** open Defeed's AMO page and click the install button. For your other computers, sign in to the same Mozilla account and turn on **Add-ons** in the browser's Sync settings.
 - **Firefox for Android:** install it from the AMO page on the phone. Firefox Sync doesn't carry add-ons or their settings between desktop and Android, so set the switches there separately.
@@ -126,6 +128,7 @@ They were captured in Chromium, so the font may differ slightly from Firefox. Re
 - **No data collection:** Defeed has no server, analytics or tracking.
 - **Permissions:** `storage`, to save your settings, and access to the YouTube, Reddit and LinkedIn pages it changes.
 - **What it saves:** your switches, in the browser's synced extension storage, so your browser account may sync them between your devices. When you last used each site, and which popup sections are folded, stay on the device.
+- **Private windows:** if you allow Defeed there, when you last used a site is kept in memory only and is gone when the browser closes.
 
 ## How it works
 
@@ -144,9 +147,10 @@ sites/reddit/pages.ts       which URLs are feeds or posts
 sites/linkedin/rules.ts     which URLs are feeds, what counts as a badge or "Promoted"
 sites/index.ts              list of all sites
 lib/pause.ts                when to pause, and which sign-in pages to skip
-lib/visits.ts               how long a visit lasts (15 minutes)
+lib/visits.ts               how long a visit lasts (15 minutes) and where it's remembered
+lib/navigation.ts           in-app address changes (the browser's Navigation API)
 entrypoints/pause/          the pause page and its 5-second wait
-entrypoints/                content scripts, Shorts blocked page, popup, background script (stub)
+entrypoints/                content scripts, Shorts blocked page, popup, background script (visits in private windows)
 lib/theme.css               colors for the popup and pages, light and dark
 lib/                        settings storage and the code every site shares
 assets/icon.svg             icon source; PNGs in public/icon/ are exported from it
